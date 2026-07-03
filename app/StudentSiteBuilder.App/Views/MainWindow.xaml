@@ -1020,8 +1020,16 @@
                                 <TextBlock Text="StudentSiteBuilder helps students create and manage static portfolio websites for GitHub Pages."
                                            Style="{StaticResource DescriptionStyle}" />
                                 <TextBlock TextWrapping="Wrap" LineHeight="22"><Run Text="What it does: creates a website copy, edits profile data, projects, social links, assets, settings, and README publishing guidance."/><LineBreak/><Run Text="Publishing: use GitHub Desktop to commit and push files. The app does not publish directly to GitHub yet."/><LineBreak/><Run Text="Safety: JSON backups are created before changed profile, project, and settings saves. Editing templates/DefaultPortfolio shows a warning first."/></TextBlock>
-                                <Button Content="Show About Dialog" Command="{Binding ShowAboutCommand}"
-                                        HorizontalAlignment="Left" MinWidth="150" MinHeight="38" Margin="0,18,0,0" />
+                                <TextBlock Text="{Binding LogFilePathDisplay}" Foreground="#5F6B7A"
+                                           TextWrapping="Wrap" Margin="0,18,0,0" />
+                                <TextBlock Text="If something goes wrong, the log file records the full details to help with troubleshooting."
+                                           Foreground="#5F6B7A" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                    <Button Content="Show About Dialog" Command="{Binding ShowAboutCommand}"
+                                            HorizontalAlignment="Left" MinWidth="150" MinHeight="38" />
+                                    <Button Content="Open Log Folder" Command="{Binding OpenLogFolderCommand}"
+                                            HorizontalAlignment="Left" MinWidth="150" MinHeight="38" Margin="10,0,0,0" />
+                                </StackPanel>
                             </StackPanel>
                         </Border>
                     </StackPanel>

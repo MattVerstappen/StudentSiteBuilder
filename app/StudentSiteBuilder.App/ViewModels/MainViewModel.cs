@@ -160,6 +160,7 @@ public class MainViewModel : INotifyPropertyChanged
         QuickStartChooseProfileImageCommand = new RelayCommand(QuickStartChooseProfileImage);
         QuickStartChooseCvCommand = new RelayCommand(QuickStartChooseCv);
         QuickStartCreateWebsiteCommand = new RelayCommand(async () => await QuickStartCreateWebsiteAsync());
+        OpenLogFolderCommand = new RelayCommand(OpenLogFolder);
 
         LoadTemplates();
     }
@@ -203,6 +204,7 @@ public class MainViewModel : INotifyPropertyChanged
     public RelayCommand QuickStartChooseProfileImageCommand { get; }
     public RelayCommand QuickStartChooseCvCommand { get; }
     public RelayCommand QuickStartCreateWebsiteCommand { get; }
+    public RelayCommand OpenLogFolderCommand { get; }
     public ObservableCollection<ProjectItem> Projects { get; } = [];
     public ObservableCollection<PublishChecklistItem> PublishChecklistItems { get; } = [];
     public ObservableCollection<string> ProjectGalleryImages { get; } = [];
@@ -788,6 +790,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
+            Logger.Error("Could not create the website.", ex);
             StatusMessage = $"Could not create the website: {ex.Message}";
         }
     }
@@ -948,7 +951,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Quick Start could not finish setting up the generated website at {generatedFolder}. Details: {ex.Message}";
+            ReportError($"Quick Start could not finish setting up the generated website at {generatedFolder}.", ex);
         }
     }
 
@@ -997,7 +1000,7 @@ public class MainViewModel : INotifyPropertyChanged
             IsWebsiteValid = false;
             RefreshPublishChecklist();
             UpdatePublishCommandStates();
-            StatusMessage = $"The website data could not be read. A required JSON file may be missing or incorrectly formatted. Details: {ex.Message}";
+            ReportError("The website data could not be read. A required JSON file may be missing or incorrectly formatted.", ex);
         }
     }
 
@@ -1020,7 +1023,7 @@ public class MainViewModel : INotifyPropertyChanged
         catch (Exception ex)
         {
             ClearSettingsFields();
-            StatusMessage = $"Settings could not be read. The settings.json file may be missing or incorrectly formatted. Details: {ex.Message}";
+            ReportError("Settings could not be read. The settings.json file may be missing or incorrectly formatted.", ex);
             return false;
         }
     }
@@ -1055,7 +1058,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Settings could not be saved. Check that the website folder still exists and try again. Details: {ex.Message}";
+            ReportError("Settings could not be saved. Check that the website folder still exists and try again.", ex);
         }
     }
 
@@ -1082,7 +1085,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Profile could not be saved. Check that the website folder still exists and try again. Details: {ex.Message}";
+            ReportError("Profile could not be saved. Check that the website folder still exists and try again.", ex);
         }
     }
 
@@ -1110,7 +1113,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Social links could not be saved. Check the website folder and profile data, then try again. Details: {ex.Message}";
+            ReportError("Social links could not be saved. Check the website folder and profile data, then try again.", ex);
         }
     }
 
@@ -1158,7 +1161,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"The profile image could not be uploaded. Make sure the file and website folder still exist. Details: {ex.Message}";
+            ReportError("The profile image could not be uploaded. Make sure the file and website folder still exist.", ex);
         }
     }
 
@@ -1206,7 +1209,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"The CV or document could not be uploaded. Make sure the file and website folder still exist. Details: {ex.Message}";
+            ReportError("The CV or document could not be uploaded. Make sure the file and website folder still exist.", ex);
         }
     }
 
@@ -1264,7 +1267,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"The project image could not be uploaded. Make sure the file and website folder still exist. Details: {ex.Message}";
+            ReportError("The project image could not be uploaded. Make sure the file and website folder still exist.", ex);
         }
     }
 
@@ -1337,7 +1340,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Gallery images could not be added. Make sure the files and website folder still exist. Details: {ex.Message}";
+            ReportError("Gallery images could not be added. Make sure the files and website folder still exist.", ex);
         }
     }
 
@@ -1384,7 +1387,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Gallery image could not be removed. Check that the website folder still exists and try again. Details: {ex.Message}";
+            ReportError("Gallery image could not be removed. Check that the website folder still exists and try again.", ex);
         }
     }
 
@@ -1422,7 +1425,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Gallery image order could not be saved. Check that the website folder still exists and try again. Details: {ex.Message}";
+            ReportError("Gallery image order could not be saved. Check that the website folder still exists and try again.", ex);
         }
     }
 
@@ -1459,6 +1462,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
+            Logger.Error("Could not open website folder.", ex);
             StatusMessage = $"Could not open website folder: {ex.Message}";
         }
     }
@@ -1501,8 +1505,38 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"The preview could not be opened. You can preview manually with: python -m http.server 8000. Details: {ex.Message}";
+            IsPreviewServerRunning = false;
+            ReportError("The preview could not be opened. You can preview manually with: python -m http.server 8000.", ex);
         }
+    }
+
+    /// <summary>Absolute path to the log file, shown on the About tab.</summary>
+    public string LogFilePathDisplay => $"Log file: {Logger.LogFilePath}";
+
+    private void OpenLogFolder()
+    {
+        try
+        {
+            Directory.CreateDirectory(Logger.LogFolder);
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = Logger.LogFolder,
+                UseShellExecute = true
+            });
+            StatusMessage = $"Opened the log folder: {Logger.LogFolder}";
+        }
+        catch (Exception ex)
+        {
+            Logger.Error("Could not open the log folder.", ex);
+            StatusMessage = $"Could not open the log folder. It is located at {Logger.LogFolder}. Details: {ex.Message}";
+        }
+    }
+
+    /// <summary>Logs an exception and shows the user a friendly status message. Never rethrows.</summary>
+    private void ReportError(string userMessage, Exception exception)
+    {
+        Logger.Error(userMessage, exception);
+        StatusMessage = $"{userMessage} Details: {exception.Message}";
     }
 
     private void ShowAbout()
@@ -1537,6 +1571,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
+            Logger.Error("Could not open README.md.", ex);
             StatusMessage = $"Could not open README.md: {ex.Message}";
         }
     }
@@ -1561,7 +1596,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"README.md could not be created or updated. Check that the website folder still exists and try again. Details: {ex.Message}";
+            ReportError("README.md could not be created or updated. Check that the website folder still exists and try again.", ex);
         }
     }
 
@@ -1856,7 +1891,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"The {preset.ThemeName} preset could not be saved. Check that the selected website folder still exists and try again. Details: {ex.Message}";
+            ReportError($"The {preset.ThemeName} preset could not be saved. Check that the selected website folder still exists and try again.", ex);
         }
     }
 
@@ -2039,7 +2074,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Projects could not be saved. Check that the website folder still exists and try again. Details: {ex.Message}";
+            ReportError("Projects could not be saved. Check that the website folder still exists and try again.", ex);
         }
     }
 
