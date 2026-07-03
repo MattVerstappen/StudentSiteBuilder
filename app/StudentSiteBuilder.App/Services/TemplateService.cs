@@ -144,6 +144,9 @@ public class TemplateService
         template.Description = string.IsNullOrWhiteSpace(template.Description) ? "StudentSiteBuilder website template." : template.Description;
         template.Category = string.IsNullOrWhiteSpace(template.Category) ? "Portfolio" : template.Category;
         template.Version = string.IsNullOrWhiteSpace(template.Version) ? "1.0" : template.Version;
+        template.DefaultThemePreset = string.IsNullOrWhiteSpace(template.DefaultThemePreset)
+            ? GetFallbackThemePreset(folderName)
+            : template.DefaultThemePreset;
         template.FolderPath = templateFolder;
         template.FolderName = folderName;
         template.PreviewImagePath = ResolvePreviewImagePath(templateFolder, template.PreviewImage, warnings);
@@ -215,6 +218,24 @@ public class TemplateService
 
         warnings.Add($"Preview image was listed but not found: {previewImage}.");
         return "";
+    }
+
+    // Sensible default theme preset per template, used when template.json does not specify one.
+    // Keyed by folder name so it works even if template.json is missing or malformed.
+    private static readonly Dictionary<string, string> FallbackThemePresets = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["CleanResume"] = "Clean Resume",
+        ["CleanStudentResume"] = "Clean Resume",
+        ["DefaultPortfolio"] = "Soft Studio",
+        ["GameArtistGallery"] = "Gallery Bloom",
+        ["GameDevShowcase"] = "Neon Arcade",
+        ["PixelDeveloper"] = "Pixel Terminal",
+        ["ResearchPortfolio"] = "Clean Resume"
+    };
+
+    private static string GetFallbackThemePreset(string folderName)
+    {
+        return FallbackThemePresets.TryGetValue(folderName, out string? preset) ? preset : "Clean Resume";
     }
 
     private static string MakeTemplateId(string folderName)

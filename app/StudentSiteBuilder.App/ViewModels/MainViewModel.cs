@@ -396,6 +396,7 @@ public class MainViewModel : INotifyPropertyChanged
                 OnPropertyChanged(nameof(SelectedTemplateValidationDisplay));
                 OnPropertyChanged(nameof(SelectedTemplateHasPreview));
                 OnPropertyChanged(nameof(SelectedTemplatePreviewDisplay));
+                SyncThemePresetToTemplate(value);
             }
         }
     }
@@ -858,6 +859,24 @@ public class MainViewModel : INotifyPropertyChanged
 
         SelectedTemplate = Templates.FirstOrDefault(template => template.Id.Equals("default-portfolio", StringComparison.OrdinalIgnoreCase))
             ?? Templates.FirstOrDefault();
+    }
+
+    /// <summary>
+    /// Updates the displayed theme preset to the one the selected template recommends. Does not save;
+    /// the user can still change the preset afterwards.
+    /// </summary>
+    private void SyncThemePresetToTemplate(TemplateInfo? template)
+    {
+        if (template is null || string.IsNullOrWhiteSpace(template.DefaultThemePreset))
+        {
+            return;
+        }
+
+        if (_themePresetService.TryGetPreset(template.DefaultThemePreset, out _)
+            && !string.Equals(SelectedThemePreset, template.DefaultThemePreset, StringComparison.OrdinalIgnoreCase))
+        {
+            SelectedThemePreset = template.DefaultThemePreset;
+        }
     }
 
     private void ChooseNewWebsiteFolder()

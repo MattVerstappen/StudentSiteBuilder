@@ -8,6 +8,7 @@ public class TemplateInfo
     public string Category { get; set; } = "";
     public string PreviewImage { get; set; } = "";
     public string Version { get; set; } = "";
+    public string DefaultThemePreset { get; set; } = "";
     public bool SupportsCustomTheme { get; set; }
     public bool SupportsProjectGallery { get; set; }
     public string FolderPath { get; set; } = "";
