@@ -76,6 +76,7 @@ public class MainViewModel : INotifyPropertyChanged
     private string _selectedFolder = "";
     private string _newWebsiteFolder = "";
     private string _statusMessage = "Choose a website folder to begin.";
+    private StatusSeverity _statusSeverity = StatusSeverity.Info;
     private bool _isWebsiteValid;
     private string _name = "";
     private string _role = "";
@@ -239,7 +240,39 @@ public class MainViewModel : INotifyPropertyChanged
     public string StatusMessage
     {
         get => _statusMessage;
-        set => SetField(ref _statusMessage, value);
+        set
+        {
+            // A plain status assignment is informational. Errors, successes, and warnings are set
+            // through SetStatus/ReportError, which update the severity.
+            _statusSeverity = StatusSeverity.Info;
+            SetField(ref _statusMessage, value);
+            OnPropertyChanged(nameof(StatusSeverity));
+            OnPropertyChanged(nameof(StatusBrush));
+        }
+    }
+
+    public StatusSeverity StatusSeverity => _statusSeverity;
+
+    /// <summary>Foreground colour for the status message, based on its severity.</summary>
+    public string StatusBrush => _statusSeverity switch
+    {
+        StatusSeverity.Success => "#1F8A4C",
+        StatusSeverity.Warning => "#A15C00",
+        StatusSeverity.Error => "#C0392B",
+        _ => "#3157D5"
+    };
+
+    /// <summary>Sets the status message and its severity together so the status bar can colour it.</summary>
+    private void SetStatus(string message, StatusSeverity severity)
+    {
+        _statusSeverity = severity;
+        if (!SetField(ref _statusMessage, message, nameof(StatusMessage)))
+        {
+            OnPropertyChanged(nameof(StatusMessage));
+        }
+
+        OnPropertyChanged(nameof(StatusSeverity));
+        OnPropertyChanged(nameof(StatusBrush));
     }
 
     public bool IsWebsiteValid
@@ -278,6 +311,9 @@ public class MainViewModel : INotifyPropertyChanged
     public string SelectedFolderDisplay => string.IsNullOrWhiteSpace(SelectedFolder) ? "No website selected yet." : SelectedFolder;
     public string FolderValidityDisplay => IsWebsiteValid ? "Valid StudentSiteBuilder website" : "No valid website loaded";
     public string ReusableTemplateDisplay => IsReusableTemplate ? "Reusable template: Yes" : "Reusable template: No";
+    public string CurrentTemplateDisplay => SelectedTemplate is null
+        ? "Template: none selected"
+        : $"Template: {SelectedTemplate.Name}";
     public string SelectedTemplateDescription => SelectedTemplate is null
         ? "No template selected."
         : $"{SelectedTemplate.Description} Category: {SelectedTemplate.Category}. Version: {SelectedTemplate.Version}.";
@@ -303,6 +339,7 @@ public class MainViewModel : INotifyPropertyChanged
         {
             if (SetField(ref _selectedTemplate, value))
             {
+                OnPropertyChanged(nameof(CurrentTemplateDisplay));
                 OnPropertyChanged(nameof(SelectedTemplateDescription));
                 OnPropertyChanged(nameof(SelectedTemplateSupport));
                 OnPropertyChanged(nameof(SelectedTemplateFolderDisplay));
@@ -341,6 +378,7 @@ public class MainViewModel : INotifyPropertyChanged
             if (SetField(ref _isPreviewServerRunning, value))
             {
                 OnPropertyChanged(nameof(PreviewServerStatusDisplay));
+                OnPropertyChanged(nameof(PreviewServerStatusBrush));
             }
         }
     }
@@ -354,6 +392,9 @@ public class MainViewModel : INotifyPropertyChanged
     public string PreviewServerStatusDisplay => IsPreviewServerRunning
         ? $"Preview: Running on {PreviewServerUrl}"
         : "Preview: Stopped";
+
+    /// <summary>Green when the preview server is running, muted grey when stopped.</summary>
+    public string PreviewServerStatusBrush => IsPreviewServerRunning ? "#4ADE80" : "#8894AB";
 
     private string? _selectedGalleryImage;
 
@@ -767,7 +808,7 @@ public class MainViewModel : INotifyPropertyChanged
 
                 if (result != System.Windows.MessageBoxResult.Yes)
                 {
-                    StatusMessage = "Create New Website was cancelled.";
+                    SetStatus("Create New Website was cancelled.", StatusSeverity.Warning);
                     return;
                 }
 
@@ -784,9 +825,14 @@ public class MainViewModel : INotifyPropertyChanged
             SelectedFolder = createResult.DestinationFolder;
             await LoadSelectedFolderAsync();
 
-            StatusMessage = IsWebsiteValid
-                ? $"New {SelectedTemplate.Name} website created and loaded: {SelectedFolder}"
-                : "Website files were copied, but the new folder did not pass validation.";
+            if (IsWebsiteValid)
+            {
+                SetStatus($"New {SelectedTemplate.Name} website created and loaded: {SelectedFolder}", StatusSeverity.Success);
+            }
+            else
+            {
+                SetStatus("Website files were copied, but the new folder did not pass validation.", StatusSeverity.Warning);
+            }
         }
         catch (Exception ex)
         {
@@ -852,7 +898,7 @@ public class MainViewModel : INotifyPropertyChanged
 
             if (result != System.Windows.MessageBoxResult.Yes)
             {
-                StatusMessage = "Quick Start website creation was cancelled.";
+                SetStatus("Quick Start website creation was cancelled.", StatusSeverity.Warning);
                 return;
             }
 
@@ -947,7 +993,7 @@ public class MainViewModel : INotifyPropertyChanged
 
             SelectedFolder = generatedFolder;
             await LoadSelectedFolderAsync();
-            StatusMessage = $"Quick Start website created from {SelectedTemplate.Name}: {generatedFolder}. Profile saved to {profilePath}. Theme preset {preset.ThemeName} saved to {settingsPath}.{projectMessage}{profileAssetMessage}{cvAssetMessage}";
+            SetStatus($"Quick Start website created from {SelectedTemplate.Name}: {generatedFolder}. Profile saved to {profilePath}. Theme preset {preset.ThemeName} saved to {settingsPath}.{projectMessage}{profileAssetMessage}{cvAssetMessage}", StatusSeverity.Success);
         }
         catch (Exception ex)
         {
@@ -1141,7 +1187,7 @@ public class MainViewModel : INotifyPropertyChanged
             bool overwrite = ConfirmOverwriteIfNeeded(relativePath);
             if (!overwrite && _assetManagerService.DestinationExists(SelectedFolder, relativePath))
             {
-                StatusMessage = "Profile image upload was cancelled.";
+                SetStatus("Profile image upload was cancelled.", StatusSeverity.Warning);
                 return;
             }
 
@@ -1189,7 +1235,7 @@ public class MainViewModel : INotifyPropertyChanged
             bool overwrite = ConfirmOverwriteIfNeeded(relativePath);
             if (!overwrite && _assetManagerService.DestinationExists(SelectedFolder, relativePath))
             {
-                StatusMessage = "CV/document upload was cancelled.";
+                SetStatus("CV/document upload was cancelled.", StatusSeverity.Warning);
                 return;
             }
 
@@ -1244,7 +1290,7 @@ public class MainViewModel : INotifyPropertyChanged
             bool overwrite = ConfirmOverwriteIfNeeded(relativePath);
             if (!overwrite && _assetManagerService.DestinationExists(SelectedFolder, relativePath))
             {
-                StatusMessage = "Project image upload was cancelled.";
+                SetStatus("Project image upload was cancelled.", StatusSeverity.Warning);
                 return;
             }
 
@@ -1364,7 +1410,7 @@ public class MainViewModel : INotifyPropertyChanged
 
         if (result != System.Windows.MessageBoxResult.Yes)
         {
-            StatusMessage = "Remove gallery image was cancelled.";
+            SetStatus("Remove gallery image was cancelled.", StatusSeverity.Warning);
             return;
         }
 
@@ -1536,7 +1582,7 @@ public class MainViewModel : INotifyPropertyChanged
     private void ReportError(string userMessage, Exception exception)
     {
         Logger.Error(userMessage, exception);
-        StatusMessage = $"{userMessage} Details: {exception.Message}";
+        SetStatus($"{userMessage} Details: {exception.Message}", StatusSeverity.Error);
     }
 
     private void ShowAbout()
@@ -2098,7 +2144,7 @@ public class MainViewModel : INotifyPropertyChanged
 
         if (result != System.Windows.MessageBoxResult.Yes)
         {
-            StatusMessage = "Remove project was cancelled.";
+            SetStatus("Remove project was cancelled.", StatusSeverity.Warning);
             return;
         }
 
