@@ -17,6 +17,8 @@ public class TemplateInfo
     public bool IsValid { get; set; }
     public string ValidationMessage { get; set; } = "";
 
+    public bool HasPreview => !string.IsNullOrWhiteSpace(PreviewImagePath);
+
     public string SupportSummary =>
         $"Custom themes: {(SupportsCustomTheme ? "Yes" : "No")} | Project galleries: {(SupportsProjectGallery ? "Yes" : "No")}";
 

@@ -183,7 +183,15 @@
                                                      ToolTip="Filter templates by name or category" />
                                             <ListBox ItemsSource="{Binding TemplateBrowserView}"
                                                      SelectedItem="{Binding SelectedTemplate, UpdateSourceTrigger=PropertyChanged}"
+                                                     HorizontalContentAlignment="Stretch"
+                                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                                      MinHeight="360">
+                                                <ListBox.ItemContainerStyle>
+                                                    <Style TargetType="ListBoxItem">
+                                                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                                        <Setter Property="Padding" Value="0" />
+                                                    </Style>
+                                                </ListBox.ItemContainerStyle>
                                                 <ListBox.GroupStyle>
                                                     <GroupStyle>
                                                         <GroupStyle.HeaderTemplate>
@@ -197,11 +205,36 @@
                                                 <ListBox.ItemTemplate>
                                                     <DataTemplate>
                                                         <Border BorderBrush="#DCE2EA" BorderThickness="1" CornerRadius="8"
-                                                                Padding="12" Margin="0,4" Background="White">
-                                                            <StackPanel>
-                                                                <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="15" />
-                                                                <TextBlock Text="{Binding Category}" Foreground="#3157D5" FontWeight="SemiBold" Margin="0,3,0,0" />
-                                                                <TextBlock Text="{Binding Description}" Foreground="#5F6B7A" TextWrapping="Wrap" Margin="0,5,0,0" />
+                                                                Padding="12" Margin="0,4" Background="White"
+                                                                HorizontalAlignment="Stretch">
+                                                            <StackPanel HorizontalAlignment="Stretch">
+                                                                <Grid Height="120" Margin="0,0,0,10">
+                                                                    <Image Source="{Binding PreviewImagePath}" Stretch="UniformToFill"
+                                                                           Visibility="{Binding HasPreview, Converter={StaticResource BoolToVis}}" />
+                                                                    <Border Background="#E9EDF5" BorderBrush="#C8D2E0" BorderThickness="1"
+                                                                            CornerRadius="6">
+                                                                        <Border.Style>
+                                                                            <Style TargetType="Border">
+                                                                                <Setter Property="Visibility" Value="Visible" />
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding HasPreview}" Value="True">
+                                                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </Border.Style>
+                                                                        <TextBlock Text="{Binding Name}" Foreground="#5F6B7A" FontWeight="SemiBold"
+                                                                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                                                   TextWrapping="Wrap" TextAlignment="Center" Margin="8" />
+                                                                    </Border>
+                                                                </Grid>
+                                                                <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="15"
+                                                                           HorizontalAlignment="Left" TextTrimming="CharacterEllipsis" />
+                                                                <TextBlock Text="{Binding Category}" Foreground="#3157D5" FontWeight="SemiBold"
+                                                                           HorizontalAlignment="Left" Margin="0,3,0,0" />
+                                                                <TextBlock Text="{Binding Description}" Foreground="#5F6B7A" TextWrapping="Wrap"
+                                                                           HorizontalAlignment="Left" MaxHeight="54" TextTrimming="CharacterEllipsis"
+                                                                           Margin="0,5,0,0" />
                                                                 <WrapPanel Margin="0,8,0,0">
                                                                     <Border Background="#EFF4FF" BorderBrush="#C8D7FF" BorderThickness="1"
                                                                             CornerRadius="4" Padding="7,2" Margin="0,0,6,4"
@@ -214,7 +247,8 @@
                                                                         <TextBlock Text="Project galleries" Foreground="#1F8A4C" FontSize="11" FontWeight="SemiBold" />
                                                                     </Border>
                                                                 </WrapPanel>
-                                                                <TextBlock Text="{Binding ReadinessSummary}" Foreground="#3157D5" FontWeight="SemiBold" Margin="0,2,0,0" />
+                                                                <TextBlock Text="{Binding ReadinessSummary}" Foreground="#3157D5" FontWeight="SemiBold"
+                                                                           HorizontalAlignment="Left" Margin="0,2,0,0" />
                                                             </StackPanel>
                                                         </Border>
                                                     </DataTemplate>
