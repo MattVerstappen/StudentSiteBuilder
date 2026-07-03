@@ -123,6 +123,10 @@ public class MainViewModel : INotifyPropertyChanged
     private bool _isCopyingSettingsToFields;
     private bool _isPreviewServerRunning;
     private string _previewServerUrl = "";
+    private int _selectedTabIndex;
+
+    // Tab order in MainWindow.xaml. Used to switch tabs after a website is created.
+    private const int ProfileTabIndex = 4;
     private string _quickStartName = "";
     private string _quickStartRole = "";
     private string _quickStartBio = "";
@@ -327,6 +331,7 @@ public class MainViewModel : INotifyPropertyChanged
             {
                 OnPropertyChanged(nameof(CanEditProfile));
                 OnPropertyChanged(nameof(CanEditSocialLinks));
+                OnPropertyChanged(nameof(ProfileValidationMessage));
                 SaveProfileCommand.RaiseCanExecuteChanged();
                 SaveSocialLinksCommand.RaiseCanExecuteChanged();
                 UpdateAssetCommandStates();
@@ -416,6 +421,38 @@ public class MainViewModel : INotifyPropertyChanged
 
     public bool HasSelectedProject => SelectedProject is not null;
 
+    /// <summary>Index of the currently selected tab, so the app can switch tabs from the view model.</summary>
+    public int SelectedTabIndex
+    {
+        get => _selectedTabIndex;
+        set => SetField(ref _selectedTabIndex, value);
+    }
+
+    /// <summary>Non-blocking inline validation message for the Profile tab; empty when all is well.</summary>
+    public string ProfileValidationMessage
+    {
+        get
+        {
+            if (!CanEditProfile)
+            {
+                return "";
+            }
+
+            List<string> issues = [];
+            if (string.IsNullOrWhiteSpace(Name))
+            {
+                issues.Add("Name is empty.");
+            }
+
+            if (!string.IsNullOrWhiteSpace(Email) && !IsLikelyEmail(Email))
+            {
+                issues.Add("Email does not look like a valid address.");
+            }
+
+            return issues.Count == 0 ? "" : "Warning: " + string.Join(" ", issues);
+        }
+    }
+
     public bool IsPreviewServerRunning
     {
         get => _isPreviewServerRunning;
@@ -475,7 +512,13 @@ public class MainViewModel : INotifyPropertyChanged
     public string Name
     {
         get => _name;
-        set => SetField(ref _name, value);
+        set
+        {
+            if (SetField(ref _name, value))
+            {
+                OnPropertyChanged(nameof(ProfileValidationMessage));
+            }
+        }
     }
 
     public string Role
@@ -499,7 +542,13 @@ public class MainViewModel : INotifyPropertyChanged
     public string Email
     {
         get => _email;
-        set => SetField(ref _email, value);
+        set
+        {
+            if (SetField(ref _email, value))
+            {
+                OnPropertyChanged(nameof(ProfileValidationMessage));
+            }
+        }
     }
 
     public string Location
@@ -873,6 +922,7 @@ public class MainViewModel : INotifyPropertyChanged
 
             if (IsWebsiteValid)
             {
+                SelectedTabIndex = ProfileTabIndex;
                 SetStatus($"New {SelectedTemplate.Name} website created and loaded: {SelectedFolder}", StatusSeverity.Success);
             }
             else
@@ -1039,7 +1089,12 @@ public class MainViewModel : INotifyPropertyChanged
 
             SelectedFolder = generatedFolder;
             await LoadSelectedFolderAsync();
-            SetStatus($"Quick Start website created from {SelectedTemplate.Name}: {generatedFolder}. Profile saved to {profilePath}. Theme preset {preset.ThemeName} saved to {settingsPath}.{projectMessage}{profileAssetMessage}{cvAssetMessage}", StatusSeverity.Success);
+            if (IsWebsiteValid)
+            {
+                SelectedTabIndex = ProfileTabIndex;
+            }
+
+            SetStatus($"Quick Start website created from {SelectedTemplate.Name}: {generatedFolder}. Profile saved to {profilePath}. Theme preset {preset.ThemeName} saved to {settingsPath}.{projectMessage}{profileAssetMessage}{cvAssetMessage} Next: review the Profile and Projects tabs, then use Preview Website.", StatusSeverity.Success);
         }
         catch (Exception ex)
         {
@@ -1706,6 +1761,7 @@ public class MainViewModel : INotifyPropertyChanged
         CopySocialLinksToFields(profile);
         OnPropertyChanged(nameof(CanEditProfile));
         OnPropertyChanged(nameof(CanEditSocialLinks));
+        OnPropertyChanged(nameof(ProfileValidationMessage));
         SaveProfileCommand.RaiseCanExecuteChanged();
         SaveSocialLinksCommand.RaiseCanExecuteChanged();
         UpdateAssetCommandStates();
@@ -1739,6 +1795,7 @@ public class MainViewModel : INotifyPropertyChanged
         ClearSocialFields();
         OnPropertyChanged(nameof(CanEditProfile));
         OnPropertyChanged(nameof(CanEditSocialLinks));
+        OnPropertyChanged(nameof(ProfileValidationMessage));
         SaveProfileCommand.RaiseCanExecuteChanged();
         SaveSocialLinksCommand.RaiseCanExecuteChanged();
         UpdateAssetCommandStates();
@@ -2528,6 +2585,19 @@ public class MainViewModel : INotifyPropertyChanged
         }
 
         return highestIndex + 1;
+    }
+
+    private static bool IsLikelyEmail(string value)
+    {
+        string email = value.Trim();
+        int atIndex = email.IndexOf('@');
+        if (atIndex <= 0 || atIndex != email.LastIndexOf('@') || atIndex == email.Length - 1)
+        {
+            return false;
+        }
+
+        string domain = email[(atIndex + 1)..];
+        return domain.Contains('.') && !domain.StartsWith('.') && !domain.EndsWith('.') && !email.Contains(' ');
     }
 
     private static bool IsValidHexColor(string value)
