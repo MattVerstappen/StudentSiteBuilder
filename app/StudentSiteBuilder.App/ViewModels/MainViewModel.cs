@@ -937,7 +937,7 @@ public class MainViewModel : INotifyPropertyChanged
                 shouldOverwrite = true;
             }
 
-            WebsiteGenerationResult createResult = _websiteGeneratorService.CreateWebsite(NewWebsiteFolder, SelectedTemplate.FolderPath, shouldOverwrite);
+            WebsiteGenerationResult createResult = await _websiteGeneratorService.CreateWebsite(NewWebsiteFolder, SelectedTemplate.FolderPath, shouldOverwrite);
             if (!createResult.Success)
             {
                 StatusMessage = createResult.Message;
@@ -1028,7 +1028,7 @@ public class MainViewModel : INotifyPropertyChanged
             shouldOverwrite = true;
         }
 
-        WebsiteGenerationResult createResult = _websiteGeneratorService.CreateWebsite(NewWebsiteFolder, SelectedTemplate.FolderPath, shouldOverwrite);
+        WebsiteGenerationResult createResult = await _websiteGeneratorService.CreateWebsite(NewWebsiteFolder, SelectedTemplate.FolderPath, shouldOverwrite);
         if (!createResult.Success)
         {
             StatusMessage = createResult.Message;
@@ -1051,7 +1051,7 @@ public class MainViewModel : INotifyPropertyChanged
             if (!string.IsNullOrWhiteSpace(QuickStartProfileImagePath))
             {
                 string relativePath = _assetManagerService.GetProfileImageRelativePath(QuickStartProfileImagePath);
-                AssetCopyResult imageResult = _assetManagerService.CopyImage(generatedFolder, QuickStartProfileImagePath, relativePath, overwrite: true);
+                AssetCopyResult imageResult = await _assetManagerService.CopyImage(generatedFolder, QuickStartProfileImagePath, relativePath, overwrite: true);
                 if (!imageResult.Success)
                 {
                     StatusMessage = imageResult.Message;
@@ -1066,7 +1066,7 @@ public class MainViewModel : INotifyPropertyChanged
             if (!string.IsNullOrWhiteSpace(QuickStartCvPath))
             {
                 string relativePath = _assetManagerService.GetCvRelativePath(QuickStartCvPath);
-                AssetCopyResult cvResult = _assetManagerService.CopyDocument(generatedFolder, QuickStartCvPath, relativePath, overwrite: true);
+                AssetCopyResult cvResult = await _assetManagerService.CopyDocument(generatedFolder, QuickStartCvPath, relativePath, overwrite: true);
                 if (!cvResult.Success)
                 {
                     StatusMessage = cvResult.Message;
@@ -1340,7 +1340,7 @@ public class MainViewModel : INotifyPropertyChanged
                 }
             }
 
-            AssetCopyResult result = _assetManagerService.CopyImage(SelectedFolder, sourceFile, relativePath, overwrite);
+            AssetCopyResult result = await _assetManagerService.CopyImage(SelectedFolder, sourceFile, relativePath, overwrite);
             if (!result.Success)
             {
                 StatusMessage = result.Message;
@@ -1388,7 +1388,7 @@ public class MainViewModel : INotifyPropertyChanged
                 return;
             }
 
-            AssetCopyResult result = _assetManagerService.CopyDocument(SelectedFolder, sourceFile, relativePath, overwrite);
+            AssetCopyResult result = await _assetManagerService.CopyDocument(SelectedFolder, sourceFile, relativePath, overwrite);
             if (!result.Success)
             {
                 StatusMessage = result.Message;
@@ -1443,7 +1443,7 @@ public class MainViewModel : INotifyPropertyChanged
                 return;
             }
 
-            AssetCopyResult result = _assetManagerService.CopyImage(SelectedFolder, sourceFile, relativePath, overwrite);
+            AssetCopyResult result = await _assetManagerService.CopyImage(SelectedFolder, sourceFile, relativePath, overwrite);
             if (!result.Success)
             {
                 StatusMessage = result.Message;
@@ -1506,7 +1506,7 @@ public class MainViewModel : INotifyPropertyChanged
                     relativePath = GetProjectGalleryImageRelativePath(projectId, nextIndex, sourceFile);
                 }
 
-                AssetCopyResult copyResult = _assetManagerService.CopyImage(SelectedFolder, sourceFile, relativePath, overwrite: false);
+                AssetCopyResult copyResult = await _assetManagerService.CopyImage(SelectedFolder, sourceFile, relativePath, overwrite: false);
                 if (!copyResult.Success)
                 {
                     StatusMessage = copyResult.Message;

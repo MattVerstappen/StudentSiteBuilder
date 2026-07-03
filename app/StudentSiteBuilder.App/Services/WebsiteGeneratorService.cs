@@ -4,12 +4,14 @@ namespace StudentSiteBuilder.App.Services;
 
 public class WebsiteGeneratorService
 {
-    public WebsiteGenerationResult CreateWebsite(string destinationFolder, bool overwriteExistingFiles)
+    /// <summary>Creates a website from the default template, off the UI thread.</summary>
+    public Task<WebsiteGenerationResult> CreateWebsite(string destinationFolder, bool overwriteExistingFiles)
     {
         return CreateWebsite(destinationFolder, GetTemplateFolder(), overwriteExistingFiles);
     }
 
-    public WebsiteGenerationResult CreateWebsite(string destinationFolder, string templateFolder, bool overwriteExistingFiles)
+    /// <summary>Creates a website by copying the chosen template into the destination, off the UI thread.</summary>
+    public async Task<WebsiteGenerationResult> CreateWebsite(string destinationFolder, string templateFolder, bool overwriteExistingFiles)
     {
         if (string.IsNullOrWhiteSpace(destinationFolder))
         {
@@ -45,7 +47,7 @@ public class WebsiteGeneratorService
             }
 
             Directory.CreateDirectory(fullDestinationPath);
-            CopyDirectory(fullTemplatePath, fullDestinationPath, overwriteExistingFiles);
+            await Task.Run(() => CopyDirectory(fullTemplatePath, fullDestinationPath, overwriteExistingFiles));
             return WebsiteGenerationResult.Ok(fullDestinationPath);
         }
         catch (IOException ex)
