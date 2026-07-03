@@ -137,7 +137,12 @@ public class MainViewModel : INotifyPropertyChanged
     private string _quickStartProjectSummary = "";
     private string _quickStartProfileImagePath = "";
     private string _quickStartCvPath = "";
+    private int _quickStartStep = 1;
+    private bool _quickStartIsComplete;
+    private string _quickStartCreatedFolder = "";
     private string _templateSearchText = "";
+
+    private const int QuickStartLastStep = 5;
     private readonly ICollectionView _templateBrowserView;
 
     public MainViewModel()
@@ -168,7 +173,11 @@ public class MainViewModel : INotifyPropertyChanged
         ResetThemeDefaultsCommand = new RelayCommand(ResetThemeDefaults, () => CanEditSettings);
         QuickStartChooseProfileImageCommand = new RelayCommand(QuickStartChooseProfileImage);
         QuickStartChooseCvCommand = new RelayCommand(QuickStartChooseCv);
-        QuickStartCreateWebsiteCommand = new RelayCommand(async () => await QuickStartCreateWebsiteAsync());
+        QuickStartNextCommand = new RelayCommand(async () => await QuickStartNextAsync(), () => QuickStartCanGoNext);
+        QuickStartBackCommand = new RelayCommand(QuickStartBack, () => QuickStartStep > 1);
+        QuickStartSkipProjectCommand = new RelayCommand(async () => await QuickStartSkipProjectAsync());
+        QuickStartGetStartedCommand = new RelayCommand(QuickStartGetStarted);
+        ResetQuickStartCommand = new RelayCommand(ResetQuickStart);
         OpenLogFolderCommand = new RelayCommand(OpenLogFolder);
         SwitchAppThemeCommand = new RelayCommand<string>(SwitchAppTheme);
 
@@ -224,7 +233,11 @@ public class MainViewModel : INotifyPropertyChanged
     public RelayCommand ResetThemeDefaultsCommand { get; }
     public RelayCommand QuickStartChooseProfileImageCommand { get; }
     public RelayCommand QuickStartChooseCvCommand { get; }
-    public RelayCommand QuickStartCreateWebsiteCommand { get; }
+    public RelayCommand QuickStartNextCommand { get; }
+    public RelayCommand QuickStartBackCommand { get; }
+    public RelayCommand QuickStartSkipProjectCommand { get; }
+    public RelayCommand QuickStartGetStartedCommand { get; }
+    public RelayCommand ResetQuickStartCommand { get; }
     public RelayCommand OpenLogFolderCommand { get; }
     public RelayCommand<string> SwitchAppThemeCommand { get; }
     public ObservableCollection<ProjectItem> Projects { get; } = [];
@@ -289,7 +302,14 @@ public class MainViewModel : INotifyPropertyChanged
     public string NewWebsiteFolder
     {
         get => _newWebsiteFolder;
-        set => SetField(ref _newWebsiteFolder, value);
+        set
+        {
+            if (SetField(ref _newWebsiteFolder, value))
+            {
+                OnPropertyChanged(nameof(QuickStartCanGoNext));
+                QuickStartNextCommand.RaiseCanExecuteChanged();
+            }
+        }
     }
 
     public string StatusMessage
@@ -404,6 +424,8 @@ public class MainViewModel : INotifyPropertyChanged
                 OnPropertyChanged(nameof(SelectedTemplateValidationDisplay));
                 OnPropertyChanged(nameof(SelectedTemplateHasPreview));
                 OnPropertyChanged(nameof(SelectedTemplatePreviewDisplay));
+                OnPropertyChanged(nameof(QuickStartCanGoNext));
+                QuickStartNextCommand.RaiseCanExecuteChanged();
                 SyncThemePresetToTemplate(value);
             }
         }
@@ -790,7 +812,14 @@ public class MainViewModel : INotifyPropertyChanged
     public string QuickStartName
     {
         get => _quickStartName;
-        set => SetField(ref _quickStartName, value);
+        set
+        {
+            if (SetField(ref _quickStartName, value))
+            {
+                OnPropertyChanged(nameof(QuickStartCanGoNext));
+                QuickStartNextCommand.RaiseCanExecuteChanged();
+            }
+        }
     }
 
     public string QuickStartRole
@@ -840,6 +869,77 @@ public class MainViewModel : INotifyPropertyChanged
         get => _quickStartCvPath;
         set => SetField(ref _quickStartCvPath, value);
     }
+
+    /// <summary>Current step of the Quick Start wizard (1 to 5).</summary>
+    public int QuickStartStep
+    {
+        get => _quickStartStep;
+        private set
+        {
+            if (SetField(ref _quickStartStep, value))
+            {
+                OnPropertyChanged(nameof(QuickStartStepTitle));
+                OnPropertyChanged(nameof(QuickStartStepIndicator));
+                OnPropertyChanged(nameof(QuickStartCanGoNext));
+                OnPropertyChanged(nameof(QuickStartNextButtonText));
+                OnPropertyChanged(nameof(QuickStartIsProjectStep));
+                QuickStartNextCommand.RaiseCanExecuteChanged();
+                QuickStartBackCommand.RaiseCanExecuteChanged();
+            }
+        }
+    }
+
+    /// <summary>True once the wizard has created the website (shows the completion panel).</summary>
+    public bool QuickStartIsComplete
+    {
+        get => _quickStartIsComplete;
+        private set
+        {
+            if (SetField(ref _quickStartIsComplete, value))
+            {
+                OnPropertyChanged(nameof(QuickStartWizardVisible));
+            }
+        }
+    }
+
+    /// <summary>Inverse of <see cref="QuickStartIsComplete"/>, for showing the wizard steps and nav.</summary>
+    public bool QuickStartWizardVisible => !QuickStartIsComplete;
+
+    /// <summary>Folder the wizard created, shown on the completion panel.</summary>
+    public string QuickStartCreatedFolder
+    {
+        get => _quickStartCreatedFolder;
+        private set => SetField(ref _quickStartCreatedFolder, value);
+    }
+
+    /// <summary>Title of the current wizard step.</summary>
+    public string QuickStartStepTitle => QuickStartStep switch
+    {
+        1 => "Choose a Template",
+        2 => "Choose a Destination",
+        3 => "Your Profile",
+        4 => "Theme and Style",
+        5 => "First Project (Optional)",
+        _ => ""
+    };
+
+    /// <summary>"Step X of 5" indicator text.</summary>
+    public string QuickStartStepIndicator => $"Step {QuickStartStep} of {QuickStartLastStep}";
+
+    /// <summary>Text on the Next button, which becomes "Create Site" on the final step.</summary>
+    public string QuickStartNextButtonText => QuickStartStep >= QuickStartLastStep ? "Create Site" : "Next";
+
+    /// <summary>True on the optional first-project step, where the Skip button is shown.</summary>
+    public bool QuickStartIsProjectStep => QuickStartStep == QuickStartLastStep;
+
+    /// <summary>Whether the wizard may advance from the current step.</summary>
+    public bool QuickStartCanGoNext => QuickStartStep switch
+    {
+        1 => SelectedTemplate is not null,
+        2 => !string.IsNullOrWhiteSpace(NewWebsiteFolder),
+        3 => !string.IsNullOrWhiteSpace(QuickStartName),
+        _ => true
+    };
 
     private void ChooseFolder()
     {
@@ -984,6 +1084,68 @@ public class MainViewModel : INotifyPropertyChanged
         }
     }
 
+    private async Task QuickStartNextAsync()
+    {
+        if (!QuickStartCanGoNext)
+        {
+            return;
+        }
+
+        if (QuickStartStep < QuickStartLastStep)
+        {
+            QuickStartStep++;
+            return;
+        }
+
+        await QuickStartCreateWebsiteAsync();
+    }
+
+    private void QuickStartBack()
+    {
+        if (QuickStartStep > 1)
+        {
+            QuickStartStep--;
+        }
+    }
+
+    private async Task QuickStartSkipProjectAsync()
+    {
+        // Skipping the optional project step clears any project fields, then creates the site.
+        QuickStartProjectTitle = "";
+        QuickStartProjectCategory = "";
+        QuickStartProjectSummary = "";
+        await QuickStartCreateWebsiteAsync();
+    }
+
+    private void QuickStartGetStarted()
+    {
+        // Close the completion panel and take the user to the loaded website's Profile tab.
+        QuickStartIsComplete = false;
+        QuickStartStep = 1;
+        if (IsWebsiteValid)
+        {
+            SelectedTabIndex = ProfileTabIndex;
+        }
+    }
+
+    private void ResetQuickStart()
+    {
+        QuickStartName = "";
+        QuickStartRole = "";
+        QuickStartBio = "";
+        QuickStartEmail = "";
+        QuickStartProjectTitle = "";
+        QuickStartProjectCategory = "";
+        QuickStartProjectSummary = "";
+        QuickStartProfileImagePath = "";
+        QuickStartCvPath = "";
+        NewWebsiteFolder = "";
+        QuickStartCreatedFolder = "";
+        QuickStartIsComplete = false;
+        QuickStartStep = 1;
+        StatusMessage = "Quick Start reset. Choose a template to begin again.";
+    }
+
     private async Task QuickStartCreateWebsiteAsync()
     {
         if (SelectedTemplate is null)
@@ -1116,12 +1278,10 @@ public class MainViewModel : INotifyPropertyChanged
 
             SelectedFolder = generatedFolder;
             await LoadSelectedFolderAsync();
-            if (IsWebsiteValid)
-            {
-                SelectedTabIndex = ProfileTabIndex;
-            }
+            QuickStartCreatedFolder = generatedFolder;
+            QuickStartIsComplete = true;
 
-            SetStatus($"Quick Start website created from {SelectedTemplate.Name}: {generatedFolder}. Profile saved to {profilePath}. Theme preset {preset.ThemeName} saved to {settingsPath}.{projectMessage}{profileAssetMessage}{cvAssetMessage} Next: review the Profile and Projects tabs, then use Preview Website.", StatusSeverity.Success);
+            SetStatus($"Quick Start website created from {SelectedTemplate.Name}: {generatedFolder}. Profile saved to {profilePath}. Theme preset {preset.ThemeName} saved to {settingsPath}.{projectMessage}{profileAssetMessage}{cvAssetMessage}", StatusSeverity.Success);
         }
         catch (Exception ex)
         {

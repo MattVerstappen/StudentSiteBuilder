@@ -9,6 +9,7 @@
         MinHeight="660" MinWidth="920">
     <Window.Resources>
         <views:StringToBrushConverter x:Key="StringToBrushConverter" />
+        <views:EqualityToVisibilityConverter x:Key="StepToVis" />
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
 
         <!-- Keyed styles -->
@@ -414,17 +415,184 @@
             </TabItem>
 
             <TabItem Header="Quick Start">
-                <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="4,18,4,4">
-                        <Border Style="{StaticResource PanelStyle}">
-                            <StackPanel>
-                                <TextBlock Text="Quick Start Website Wizard" Style="{StaticResource SectionTitleStyle}" />
-                                <TextBlock Text="Create a first portfolio website in one guided pass. Choose a template, add basic profile details, pick a theme, optionally add a first project and starter files, then create the generated website."
-                                           Style="{StaticResource DescriptionStyle}" />
+                <Grid Margin="4,18,4,4">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
 
-                                <Grid Margin="0,0,0,14">
+                    <!-- Step indicator (hidden on the completion screen) -->
+                    <Border Grid.Row="0" Style="{StaticResource PanelStyle}"
+                            Visibility="{Binding QuickStartWizardVisible, Converter={StaticResource BoolToVis}}">
+                        <StackPanel>
+                            <TextBlock Text="Quick Start Website Wizard" Style="{StaticResource SectionTitleStyle}" />
+                            <TextBlock Text="Create your first portfolio website in a few guided steps."
+                                       Style="{StaticResource DescriptionStyle}" />
+                            <Grid Margin="0,4,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.Resources>
+                                    <Style x:Key="StepNumberStyle" TargetType="TextBlock">
+                                        <Setter Property="HorizontalAlignment" Value="Center" />
+                                        <Setter Property="FontWeight" Value="SemiBold" />
+                                        <Setter Property="Foreground" Value="{DynamicResource AppMuted}" />
+                                    </Style>
+                                    <Style x:Key="StepBarStyle" TargetType="Border">
+                                        <Setter Property="Height" Value="6" />
+                                        <Setter Property="CornerRadius" Value="3" />
+                                        <Setter Property="Margin" Value="3,6,3,0" />
+                                        <Setter Property="Background" Value="{DynamicResource AppBorder}" />
+                                    </Style>
+                                </Grid.Resources>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="1  Template" Style="{StaticResource StepNumberStyle}" />
+                                    <Border>
+                                        <Border.Style>
+                                            <Style TargetType="Border" BasedOn="{StaticResource StepBarStyle}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding QuickStartStep}" Value="1">
+                                                        <Setter Property="Background" Value="{DynamicResource AppPrimary}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                    </Border>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="2  Folder" Style="{StaticResource StepNumberStyle}" />
+                                    <Border>
+                                        <Border.Style>
+                                            <Style TargetType="Border" BasedOn="{StaticResource StepBarStyle}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding QuickStartStep}" Value="2">
+                                                        <Setter Property="Background" Value="{DynamicResource AppPrimary}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                    </Border>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="3  Profile" Style="{StaticResource StepNumberStyle}" />
+                                    <Border>
+                                        <Border.Style>
+                                            <Style TargetType="Border" BasedOn="{StaticResource StepBarStyle}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding QuickStartStep}" Value="3">
+                                                        <Setter Property="Background" Value="{DynamicResource AppPrimary}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                    </Border>
+                                </StackPanel>
+                                <StackPanel Grid.Column="3">
+                                    <TextBlock Text="4  Theme" Style="{StaticResource StepNumberStyle}" />
+                                    <Border>
+                                        <Border.Style>
+                                            <Style TargetType="Border" BasedOn="{StaticResource StepBarStyle}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding QuickStartStep}" Value="4">
+                                                        <Setter Property="Background" Value="{DynamicResource AppPrimary}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                    </Border>
+                                </StackPanel>
+                                <StackPanel Grid.Column="4">
+                                    <TextBlock Text="5  Project" Style="{StaticResource StepNumberStyle}" />
+                                    <Border>
+                                        <Border.Style>
+                                            <Style TargetType="Border" BasedOn="{StaticResource StepBarStyle}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding QuickStartStep}" Value="5">
+                                                        <Setter Property="Background" Value="{DynamicResource AppPrimary}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                            <TextBlock Text="{Binding QuickStartStepTitle}" FontSize="18" FontWeight="Bold"
+                                       Foreground="{DynamicResource AppText}" Margin="0,14,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Step content and completion panel -->
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <Grid>
+                            <!-- Step 1: Template -->
+                            <Border Style="{StaticResource PanelStyle}"
+                                    Visibility="{Binding QuickStartStep, Converter={StaticResource StepToVis}, ConverterParameter=1}">
+                                <StackPanel>
+                                    <TextBlock Text="Choose a Template" Style="{StaticResource SectionTitleStyle}" />
+                                    <TextBlock Text="Templates control the website layout. You can still edit everything after the site is created."
+                                               Style="{StaticResource DescriptionStyle}" />
+                                    <ListBox ItemsSource="{Binding Templates}"
+                                             SelectedItem="{Binding SelectedTemplate, UpdateSourceTrigger=PropertyChanged}"
+                                             HorizontalContentAlignment="Stretch" MinHeight="280"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                        <ListBox.ItemContainerStyle>
+                                            <Style TargetType="ListBoxItem">
+                                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                            </Style>
+                                        </ListBox.ItemContainerStyle>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border BorderBrush="{DynamicResource AppBorder}" BorderThickness="1" CornerRadius="8"
+                                                        Padding="12" Margin="0,4" Background="{DynamicResource AppSurface}">
+                                                    <StackPanel>
+                                                        <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="15" HorizontalAlignment="Left" />
+                                                        <TextBlock Text="{Binding Category}" Foreground="{DynamicResource AppPrimary}" FontWeight="SemiBold"
+                                                                   HorizontalAlignment="Left" Margin="0,3,0,0" />
+                                                        <TextBlock Text="{Binding Description}" Foreground="{DynamicResource AppMuted}" TextWrapping="Wrap"
+                                                                   HorizontalAlignment="Left" MaxHeight="40" TextTrimming="CharacterEllipsis" Margin="0,4,0,0" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                    <TextBlock Text="{Binding SelectedTemplateDescription}" Foreground="{DynamicResource AppMuted}"
+                                               TextWrapping="Wrap" Margin="0,12,0,0" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Step 2: Destination -->
+                            <Border Style="{StaticResource PanelStyle}"
+                                    Visibility="{Binding QuickStartStep, Converter={StaticResource StepToVis}, ConverterParameter=2}">
+                                <StackPanel>
+                                    <TextBlock Text="Choose a Destination" Style="{StaticResource SectionTitleStyle}" />
+                                    <TextBlock Text="Pick an empty folder where the website will be created. The template is copied into this folder."
+                                               Style="{StaticResource DescriptionStyle}" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Text="{Binding NewWebsiteFolder, UpdateSourceTrigger=PropertyChanged}"
+                                                 MinHeight="36" VerticalContentAlignment="Center" />
+                                        <Button Grid.Column="1" Content="Choose Destination"
+                                                Command="{Binding ChooseNewWebsiteFolderCommand}" MinWidth="160" Margin="10,0,0,0" />
+                                    </Grid>
+                                    <TextBlock Text="Choose a folder before continuing."
+                                               Foreground="{DynamicResource AppMuted}" Margin="0,8,0,0" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Step 3: Profile -->
+                            <Border Style="{StaticResource PanelStyle}"
+                                    Visibility="{Binding QuickStartStep, Converter={StaticResource StepToVis}, ConverterParameter=3}">
+                                <Grid>
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="170" />
+                                        <ColumnDefinition Width="150" />
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
                                     <Grid.RowDefinitions>
@@ -433,175 +601,122 @@
                                         <RowDefinition Height="Auto" />
                                         <RowDefinition Height="Auto" />
                                         <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
                                     </Grid.RowDefinitions>
-
-                                    <TextBlock Text="Template" Style="{StaticResource FieldLabelStyle}" />
-                                    <ComboBox Grid.Column="1"
-                                              ItemsSource="{Binding Templates}"
-                                              SelectedItem="{Binding SelectedTemplate, UpdateSourceTrigger=PropertyChanged}"
-                                              DisplayMemberPath="Name"
-                                              MinHeight="34" />
-                                    <TextBlock Grid.Row="1" Grid.Column="1"
-                                               Text="{Binding SelectedTemplateDescription}"
-                                               Foreground="{DynamicResource AppMuted}" TextWrapping="Wrap" Margin="0,6,0,0" />
-                                    <TextBlock Grid.Row="2" Grid.Column="1"
-                                               Text="{Binding SelectedTemplateValidationDisplay}"
-                                               Foreground="#A15C00" TextWrapping="Wrap" Margin="0,4,0,0" />
-
-                                    <TextBlock Grid.Row="3" Text="Destination Folder" Style="{StaticResource FieldLabelStyle}" Margin="0,12,0,0" />
-                                    <Grid Grid.Row="3" Grid.Column="1" Margin="0,12,0,0">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
-                                        <TextBox Text="{Binding NewWebsiteFolder, UpdateSourceTrigger=PropertyChanged}"
-                                                 MinHeight="34" VerticalContentAlignment="Center" />
-                                        <Button Grid.Column="1" Content="Choose Destination"
-                                                Command="{Binding ChooseNewWebsiteFolderCommand}"
-                                                MinWidth="150" Margin="10,0,0,0" />
-                                    </Grid>
-
-                                    <TextBlock Grid.Row="4" Grid.Column="1"
-                                               Text="The wizard copies the selected template into this folder, then writes your starter content into the generated website."
-                                               Foreground="{DynamicResource AppMuted}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                                    <TextBlock Grid.ColumnSpan="2" Text="Your Profile" Style="{StaticResource SectionTitleStyle}" />
+                                    <TextBlock Grid.Row="1" Grid.ColumnSpan="2"
+                                               Text="These details are saved into the generated website. Name is required."
+                                               Style="{StaticResource DescriptionStyle}" />
+                                    <TextBlock Grid.Row="2" Text="Name" Style="{StaticResource FieldLabelStyle}" />
+                                    <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding QuickStartName, UpdateSourceTrigger=PropertyChanged}" MinHeight="34" />
+                                    <TextBlock Grid.Row="3" Text="Role / Headline" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                    <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding QuickStartRole, UpdateSourceTrigger=PropertyChanged}" MinHeight="34" Margin="0,10,0,0" />
+                                    <TextBlock Grid.Row="4" Text="Email" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                    <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding QuickStartEmail, UpdateSourceTrigger=PropertyChanged}" MinHeight="34" Margin="0,10,0,0" />
+                                    <TextBlock Grid.Row="5" Text="Short Bio" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                    <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding QuickStartBio, UpdateSourceTrigger=PropertyChanged}"
+                                             AcceptsReturn="True" TextWrapping="Wrap" MinHeight="76" Margin="0,10,0,0" />
                                 </Grid>
-                            </StackPanel>
-                        </Border>
+                            </Border>
 
-                        <Border Style="{StaticResource PanelStyle}">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="170" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="170" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                </Grid.RowDefinitions>
+                            <!-- Step 4: Theme -->
+                            <Border Style="{StaticResource PanelStyle}"
+                                    Visibility="{Binding QuickStartStep, Converter={StaticResource StepToVis}, ConverterParameter=4}">
+                                <StackPanel>
+                                    <TextBlock Text="Theme and Style" Style="{StaticResource SectionTitleStyle}" />
+                                    <TextBlock Text="The preset was set based on your chosen template. Change it here if you like."
+                                               Style="{StaticResource DescriptionStyle}" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="150" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Theme Preset" Style="{StaticResource FieldLabelStyle}" />
+                                        <ComboBox Grid.Column="1" ItemsSource="{Binding ThemePresetNames}"
+                                                  SelectedItem="{Binding SelectedThemePreset, UpdateSourceTrigger=PropertyChanged}" MinHeight="34" />
+                                    </Grid>
+                                    <TextBlock Text="Presets set the colours, fonts, and card style of the generated website. You can fine-tune everything later in the Theme Settings tab."
+                                               Foreground="{DynamicResource AppMuted}" TextWrapping="Wrap" Margin="0,12,0,0" />
+                                </StackPanel>
+                            </Border>
 
-                                <TextBlock Grid.ColumnSpan="4" Text="Basic Profile" Style="{StaticResource SectionTitleStyle}" />
-                                <TextBlock Grid.Row="1" Grid.ColumnSpan="4"
-                                           Text="These details are saved into the generated website's assets/data/profile.json."
-                                           Style="{StaticResource DescriptionStyle}" />
+                            <!-- Step 5: First project (optional) -->
+                            <Border Style="{StaticResource PanelStyle}"
+                                    Visibility="{Binding QuickStartStep, Converter={StaticResource StepToVis}, ConverterParameter=5}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="150" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.ColumnSpan="2" Text="First Project (Optional)" Style="{StaticResource SectionTitleStyle}" />
+                                    <TextBlock Grid.Row="1" Grid.ColumnSpan="2"
+                                               Text="Add a starter project now, or skip this step. You can add more projects after the site is created."
+                                               Style="{StaticResource DescriptionStyle}" />
+                                    <TextBlock Grid.Row="2" Text="Project Title" Style="{StaticResource FieldLabelStyle}" />
+                                    <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding QuickStartProjectTitle, UpdateSourceTrigger=PropertyChanged}" MinHeight="34" />
+                                    <TextBlock Grid.Row="3" Text="Category" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                    <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding QuickStartProjectCategory, UpdateSourceTrigger=PropertyChanged}" MinHeight="34" Margin="0,10,0,0" />
+                                    <TextBlock Grid.Row="4" Text="Summary" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                    <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding QuickStartProjectSummary, UpdateSourceTrigger=PropertyChanged}"
+                                             AcceptsReturn="True" TextWrapping="Wrap" MinHeight="70" Margin="0,10,0,0" />
+                                    <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal" Margin="0,14,0,0">
+                                        <Button Content="Skip this step" Command="{Binding QuickStartSkipProjectCommand}"
+                                                MinWidth="140" MinHeight="36" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
 
-                                <TextBlock Grid.Row="2" Text="Name" Style="{StaticResource FieldLabelStyle}" />
-                                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding QuickStartName, UpdateSourceTrigger=PropertyChanged}" MinHeight="34" />
-                                <TextBlock Grid.Row="2" Grid.Column="2" Text="Role / Title" Style="{StaticResource FieldLabelStyle}" Margin="16,0,0,0" />
-                                <TextBox Grid.Row="2" Grid.Column="3" Text="{Binding QuickStartRole, UpdateSourceTrigger=PropertyChanged}" MinHeight="34" />
+                            <!-- Completion -->
+                            <Border Style="{StaticResource PanelStyle}"
+                                    Visibility="{Binding QuickStartIsComplete, Converter={StaticResource BoolToVis}}">
+                                <StackPanel>
+                                    <TextBlock Text="Your site is ready!" Style="{StaticResource SectionTitleStyle}" />
+                                    <TextBlock Text="The website was created and loaded into the app."
+                                               Style="{StaticResource DescriptionStyle}" />
+                                    <TextBlock Text="Created at:" FontWeight="SemiBold" Foreground="{DynamicResource AppText}" />
+                                    <TextBlock Text="{Binding QuickStartCreatedFolder}" Foreground="{DynamicResource AppMuted}"
+                                               TextWrapping="Wrap" Margin="0,2,0,0" />
+                                    <TextBlock Text="Next steps" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource AppText}" Margin="0,16,0,0" />
+                                    <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource AppText}" LineHeight="22" Margin="0,6,0,0"><Run Text="1 - Go to the Profile tab to fill in your details."/><LineBreak/><Run Text="2 - Go to Projects to add your work."/><LineBreak/><Run Text="3 - Click Preview to see your site locally."/></TextBlock>
+                                    <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                                        <Button Content="Get Started" Command="{Binding QuickStartGetStartedCommand}"
+                                                MinWidth="150" MinHeight="40" FontWeight="Bold" />
+                                        <Button Content="Start Over" Command="{Binding ResetQuickStartCommand}"
+                                                MinWidth="130" MinHeight="40" Margin="10,0,0,0" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </ScrollViewer>
 
-                                <TextBlock Grid.Row="3" Text="Email" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
-                                <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding QuickStartEmail, UpdateSourceTrigger=PropertyChanged}" MinHeight="34" Margin="0,10,0,0" />
-
-                                <TextBlock Grid.Row="4" Text="Short Bio" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
-                                <TextBox Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3"
-                                         Text="{Binding QuickStartBio, UpdateSourceTrigger=PropertyChanged}"
-                                         AcceptsReturn="True" TextWrapping="Wrap" MinHeight="76" Margin="0,10,0,0" />
-                            </Grid>
-                        </Border>
-
-                        <Border Style="{StaticResource PanelStyle}">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="170" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                </Grid.RowDefinitions>
-
-                                <TextBlock Grid.ColumnSpan="2" Text="Theme Preset" Style="{StaticResource SectionTitleStyle}" />
-                                <TextBlock Grid.Row="1" Grid.ColumnSpan="2"
-                                           Text="Choose a built-in starting style. The wizard saves the preset into the generated website's assets/data/settings.json."
-                                           Style="{StaticResource DescriptionStyle}" />
-                                <ComboBox Grid.Row="2" Grid.Column="1"
-                                          ItemsSource="{Binding ThemePresetNames}"
-                                          SelectedItem="{Binding SelectedThemePreset, UpdateSourceTrigger=PropertyChanged}"
-                                          MinHeight="34" />
-                            </Grid>
-                        </Border>
-
-                        <Border Style="{StaticResource PanelStyle}">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="170" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="170" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                </Grid.RowDefinitions>
-
-                                <TextBlock Grid.ColumnSpan="4" Text="Optional First Project" Style="{StaticResource SectionTitleStyle}" />
-                                <TextBlock Grid.Row="1" Grid.ColumnSpan="4"
-                                           Text="Add a starter project now, or leave these blank and add projects later in the Projects tab."
-                                           Style="{StaticResource DescriptionStyle}" />
-
-                                <TextBlock Grid.Row="2" Text="Project Title" Style="{StaticResource FieldLabelStyle}" />
-                                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding QuickStartProjectTitle, UpdateSourceTrigger=PropertyChanged}" MinHeight="34" />
-                                <TextBlock Grid.Row="2" Grid.Column="2" Text="Category" Style="{StaticResource FieldLabelStyle}" Margin="16,0,0,0" />
-                                <TextBox Grid.Row="2" Grid.Column="3" Text="{Binding QuickStartProjectCategory, UpdateSourceTrigger=PropertyChanged}" MinHeight="34" />
-
-                                <TextBlock Grid.Row="3" Text="Project Summary" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
-                                <TextBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3"
-                                         Text="{Binding QuickStartProjectSummary, UpdateSourceTrigger=PropertyChanged}"
-                                         AcceptsReturn="True" TextWrapping="Wrap" MinHeight="70" Margin="0,10,0,0" />
-                            </Grid>
-                        </Border>
-
-                        <Border Style="{StaticResource PanelStyle}">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="170" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                </Grid.RowDefinitions>
-
-                                <TextBlock Grid.ColumnSpan="3" Text="Optional Files" Style="{StaticResource SectionTitleStyle}" />
-                                <TextBlock Grid.Row="1" Grid.ColumnSpan="3"
-                                           Text="Choose a profile image or CV now, or add them later in the Assets tab."
-                                           Style="{StaticResource DescriptionStyle}" />
-
-                                <TextBlock Grid.Row="2" Text="Profile Image" Style="{StaticResource FieldLabelStyle}" />
-                                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding QuickStartProfileImagePath}" IsReadOnly="True" MinHeight="34" />
-                                <Button Grid.Row="2" Grid.Column="2" Content="Choose Profile Image"
-                                        Command="{Binding QuickStartChooseProfileImageCommand}" MinWidth="160" Margin="10,0,0,0" />
-
-                                <TextBlock Grid.Row="3" Text="CV / Document" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
-                                <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding QuickStartCvPath}" IsReadOnly="True" MinHeight="34" Margin="0,10,0,0" />
-                                <Button Grid.Row="3" Grid.Column="2" Content="Choose CV"
-                                        Command="{Binding QuickStartChooseCvCommand}" MinWidth="160" Margin="10,10,0,0" />
-                            </Grid>
-                        </Border>
-
-                        <Border Style="{StaticResource PanelStyle}">
-                            <StackPanel>
-                                <TextBlock Text="Create Website" Style="{StaticResource SectionTitleStyle}" />
-                                <TextBlock Text="This creates the website first, then saves your profile, theme, optional project, and optional files into the generated website folder. It does not publish to GitHub."
-                                           Style="{StaticResource DescriptionStyle}" />
-                                <Button Content="Create Website With Quick Start"
-                                        Command="{Binding QuickStartCreateWebsiteCommand}"
-                                        MinHeight="42" MinWidth="240" FontWeight="Bold" HorizontalAlignment="Left" />
-                            </StackPanel>
-                        </Border>
-                    </StackPanel>
-                </ScrollViewer>
+                    <!-- Navigation (hidden on the completion screen) -->
+                    <Border Grid.Row="2" Style="{StaticResource PanelStyle}"
+                            Visibility="{Binding QuickStartWizardVisible, Converter={StaticResource BoolToVis}}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Content="Back" Command="{Binding QuickStartBackCommand}"
+                                    MinWidth="120" MinHeight="40" />
+                            <TextBlock Grid.Column="1" Text="{Binding QuickStartStepIndicator}"
+                                       Foreground="{DynamicResource AppMuted}" FontWeight="SemiBold"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <Button Grid.Column="2" Content="{Binding QuickStartNextButtonText}"
+                                    Command="{Binding QuickStartNextCommand}"
+                                    MinWidth="140" MinHeight="40" FontWeight="Bold" />
+                        </Grid>
+                    </Border>
+                </Grid>
             </TabItem>
 
             <TabItem Header="Create / Open Website">
