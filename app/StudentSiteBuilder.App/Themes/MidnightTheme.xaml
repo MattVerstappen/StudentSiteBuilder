@@ -1,0 +1,18 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Midnight app theme (deep navy/purple). Colours for the app's own UI, not the generated website. -->
+    <SolidColorBrush x:Key="AppBackground" Color="#0D1117" />
+    <SolidColorBrush x:Key="AppSurface" Color="#161B22" />
+    <SolidColorBrush x:Key="AppBorder" Color="#30363D" />
+    <SolidColorBrush x:Key="AppPrimary" Color="#58A6FF" />
+    <SolidColorBrush x:Key="AppAccent" Color="#BC8CFF" />
+    <SolidColorBrush x:Key="AppText" Color="#C9D1D9" />
+    <SolidColorBrush x:Key="AppMuted" Color="#8B949E" />
+    <SolidColorBrush x:Key="AppTabBackground" Color="#21262D" />
+    <SolidColorBrush x:Key="AppTabSelected" Color="#0D1117" />
+    <SolidColorBrush x:Key="AppButtonBackground" Color="#238636" />
+    <SolidColorBrush x:Key="AppButtonText" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="AppInputBackground" Color="#21262D" />
+    <SolidColorBrush x:Key="AppInputBorder" Color="#30363D" />
+    <SolidColorBrush x:Key="AppStatusBar" Color="#161B22" />
+</ResourceDictionary>

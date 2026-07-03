@@ -31,12 +31,12 @@ public class JsonBackupService
             string backupPath = Path.Combine(backupFolder, $"{fileName}-{timestamp}.json");
             backupPath = GetUniqueBackupPath(backupPath);
 
-            File.Copy(filePath, backupPath);
+            await Task.Run(() => File.Copy(filePath, backupPath));
         }
 
         string tempPath = Path.Combine(directory, $"{Path.GetFileName(filePath)}.tmp");
         await File.WriteAllTextAsync(tempPath, newJson);
-        File.Move(tempPath, filePath, overwrite: true);
+        await Task.Run(() => File.Move(tempPath, filePath, overwrite: true));
         return true;
     }
 

@@ -42,22 +42,25 @@ public class AssetManagerService
         return File.Exists(GetDestinationPath(websiteFolder, relativePath));
     }
 
-    public AssetCopyResult CopyImage(string websiteFolder, string sourceFile, string relativePath, bool overwrite)
+    /// <summary>Copies an image into the website, off the UI thread. Returns the copy outcome.</summary>
+    public Task<AssetCopyResult> CopyImage(string websiteFolder, string sourceFile, string relativePath, bool overwrite, CancellationToken cancellationToken = default)
     {
-        return CopyAsset(websiteFolder, sourceFile, relativePath, ImageExtensions, overwrite);
+        return CopyAsset(websiteFolder, sourceFile, relativePath, ImageExtensions, overwrite, cancellationToken);
     }
 
-    public AssetCopyResult CopyDocument(string websiteFolder, string sourceFile, string relativePath, bool overwrite)
+    /// <summary>Copies a document into the website, off the UI thread. Returns the copy outcome.</summary>
+    public Task<AssetCopyResult> CopyDocument(string websiteFolder, string sourceFile, string relativePath, bool overwrite, CancellationToken cancellationToken = default)
     {
-        return CopyAsset(websiteFolder, sourceFile, relativePath, DocumentExtensions, overwrite);
+        return CopyAsset(websiteFolder, sourceFile, relativePath, DocumentExtensions, overwrite, cancellationToken);
     }
 
-    private static AssetCopyResult CopyAsset(
+    private static async Task<AssetCopyResult> CopyAsset(
         string websiteFolder,
         string sourceFile,
         string relativePath,
         HashSet<string> allowedExtensions,
-        bool overwrite)
+        bool overwrite,
+        CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(websiteFolder) || !Directory.Exists(websiteFolder))
         {
@@ -90,7 +93,7 @@ public class AssetManagerService
                 return AssetCopyResult.Fail($"A file with this name already exists in the website assets folder: {destinationPath}");
             }
 
-            File.Copy(sourceFile, destinationPath, overwrite);
+            await Task.Run(() => File.Copy(sourceFile, destinationPath, overwrite), cancellationToken);
             return AssetCopyResult.Ok(relativePath, destinationPath);
         }
         catch (Exception ex)

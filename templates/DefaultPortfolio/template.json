@@ -5,7 +5,7 @@
   "category": "General Student",
   "previewImage": "assets/images/general/template-preview.png",
   "version": "1.0",
+  "defaultThemePreset": "Soft Studio",
   "supportsCustomTheme": true,
   "supportsProjectGallery": true
 }
-

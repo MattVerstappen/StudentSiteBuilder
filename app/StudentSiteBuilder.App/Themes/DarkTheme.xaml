@@ -1,0 +1,18 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Dark app theme. Colours for the app's own UI, not the generated website. -->
+    <SolidColorBrush x:Key="AppBackground" Color="#1E1E1E" />
+    <SolidColorBrush x:Key="AppSurface" Color="#252526" />
+    <SolidColorBrush x:Key="AppBorder" Color="#3C3C3C" />
+    <SolidColorBrush x:Key="AppPrimary" Color="#4FC3F7" />
+    <SolidColorBrush x:Key="AppAccent" Color="#81D4FA" />
+    <SolidColorBrush x:Key="AppText" Color="#E0E0E0" />
+    <SolidColorBrush x:Key="AppMuted" Color="#9E9E9E" />
+    <SolidColorBrush x:Key="AppTabBackground" Color="#2D2D2D" />
+    <SolidColorBrush x:Key="AppTabSelected" Color="#1E1E1E" />
+    <SolidColorBrush x:Key="AppButtonBackground" Color="#0288D1" />
+    <SolidColorBrush x:Key="AppButtonText" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="AppInputBackground" Color="#3C3C3C" />
+    <SolidColorBrush x:Key="AppInputBorder" Color="#555555" />
+    <SolidColorBrush x:Key="AppStatusBar" Color="#007ACC" />
+</ResourceDictionary>
