@@ -18,12 +18,18 @@ public class ProjectDataService
         await using FileStream stream = File.OpenRead(projectsPath);
         List<ProjectItem>? projects = await JsonSerializer.DeserializeAsync<List<ProjectItem>>(stream, _jsonOptions);
 
-        foreach (ProjectItem project in projects ?? [])
+        // A null list, or null elements from a malformed array such as [null], must not crash the
+        // editor. Drop null entries and normalize the rest so downstream fields are never null.
+        List<ProjectItem> safeProjects = (projects ?? [])
+            .Where(project => project is not null)
+            .ToList();
+
+        foreach (ProjectItem project in safeProjects)
         {
             project.NormalizeForEditing();
         }
 
-        return projects ?? [];
+        return safeProjects;
     }
 
     public async Task<bool> SaveProjectsAsync(string projectsPath, IEnumerable<ProjectItem> projects)

@@ -119,6 +119,8 @@ public class MainViewModel : INotifyPropertyChanged
     private string _borderRadius = "";
     private string _cardStyle = "";
     private bool _isCopyingSettingsToFields;
+    private bool _isPreviewServerRunning;
+    private string _previewServerUrl = "";
     private string _quickStartName = "";
     private string _quickStartRole = "";
     private string _quickStartBio = "";
@@ -164,6 +166,16 @@ public class MainViewModel : INotifyPropertyChanged
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
+    /// <summary>
+    /// Releases resources that outlive a single edit, such as the local preview server. Call this
+    /// when the main window is closing so the preview port and background listener are freed.
+    /// </summary>
+    public void ShutDown()
+    {
+        _previewServerService.Stop();
+        IsPreviewServerRunning = false;
+    }
+
     public RelayCommand ChooseFolderCommand { get; }
     public RelayCommand ChooseNewWebsiteFolderCommand { get; }
     public RelayCommand CreateNewWebsiteCommand { get; }
@@ -207,6 +219,7 @@ public class MainViewModel : INotifyPropertyChanged
             if (SetField(ref _selectedFolder, value))
             {
                 _previewServerService.Stop();
+                IsPreviewServerRunning = false;
                 OnPropertyChanged(nameof(SelectedFolderDisplay));
                 OnPropertyChanged(nameof(ReusableTemplateDisplay));
                 OnPropertyChanged(nameof(IsReusableTemplate));
@@ -317,6 +330,28 @@ public class MainViewModel : INotifyPropertyChanged
     }
 
     public bool HasSelectedProject => SelectedProject is not null;
+
+    public bool IsPreviewServerRunning
+    {
+        get => _isPreviewServerRunning;
+        set
+        {
+            if (SetField(ref _isPreviewServerRunning, value))
+            {
+                OnPropertyChanged(nameof(PreviewServerStatusDisplay));
+            }
+        }
+    }
+
+    public string PreviewServerUrl
+    {
+        get => _previewServerUrl;
+        set => SetField(ref _previewServerUrl, value);
+    }
+
+    public string PreviewServerStatusDisplay => IsPreviewServerRunning
+        ? $"Preview: Running on {PreviewServerUrl}"
+        : "Preview: Stopped";
 
     private string? _selectedGalleryImage;
 
@@ -1448,9 +1483,13 @@ public class MainViewModel : INotifyPropertyChanged
             PreviewServerResult result = await _previewServerService.StartAsync(SelectedFolder);
             if (!result.Success)
             {
+                IsPreviewServerRunning = false;
                 StatusMessage = $"{result.Message} Selected folder: {SelectedFolder}";
                 return;
             }
+
+            PreviewServerUrl = $"http://localhost:{result.Port}/";
+            IsPreviewServerRunning = true;
 
             Process.Start(new ProcessStartInfo
             {
@@ -2341,8 +2380,27 @@ public class MainViewModel : INotifyPropertyChanged
 
     private static int GetNextGalleryImageIndex(IEnumerable<string> existingImages)
     {
-        int count = existingImages.Count();
-        return count + 1;
+        // Numbering must be based on the highest index already used, not the count. Basing it on
+        // the count reuses indices after a middle gallery image is removed. Parse the trailing
+        // "-gallery-NN" number from existing paths and continue past the largest one.
+        int highestIndex = 0;
+        foreach (string image in existingImages)
+        {
+            string fileName = Path.GetFileNameWithoutExtension(image);
+            int markerIndex = fileName.LastIndexOf("-gallery-", StringComparison.OrdinalIgnoreCase);
+            if (markerIndex < 0)
+            {
+                continue;
+            }
+
+            string suffix = fileName[(markerIndex + "-gallery-".Length)..];
+            if (int.TryParse(suffix, out int parsedIndex) && parsedIndex > highestIndex)
+            {
+                highestIndex = parsedIndex;
+            }
+        }
+
+        return highestIndex + 1;
     }
 
     private static bool IsValidHexColor(string value)
