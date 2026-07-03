@@ -1,0 +1,26 @@
+{
+  "name": "Luna Rivera",
+  "role": "Game Artist & Illustrator",
+  "headline": "Crafting immersive worlds and character stories through art.",
+  "shortBio": "Game artist passionate about character design, environments, and visual storytelling.",
+  "bio": "I’m Luna, a game artist with a focus on creating memorable characters and rich environments. I love blending traditional illustration with digital painting to bring game worlds to life. My work spans concept art, 3D modelling, and UI design for indie games.",
+  "email": "luna.rivera@example.com",
+  "location": "Barcelona, Spain",
+  "image": "assets/images/profile/luna.jpg",
+  "cv": "assets/docs/luna-cv.pdf",
+  "skills": ["Character Design", "Environment Art", "Digital Painting", "3D Modelling", "UI/UX"],
+  "socialLinks": [
+    {
+      "label": "ArtStation",
+      "url": "https://artstation.com/luna-rivera"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://instagram.com/luna_art"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/luna-rivera"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Student Portfolio</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html" data-profile="name">Student Portfolio</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero about-hero">
+      <div class="hero-text">
+        <p class="eyebrow" data-profile="role">Developer</p>
+        <h1>About <span data-profile="name">Alex</span></h1>
+        <p data-profile="shortBio">Get to know the person behind the code.</p>
+      </div>
+      <div class="hero-avatar" data-profile-initials></div>
+    </section>
+
+    <section class="section profile-layout">
+      <div class="profile-card">
+        <div class="avatar" data-profile-initials>AC</div>
+        <h2 data-profile="name">Alex Chen</h2>
+        <p data-profile="role">Game Developer & Designer</p>
+        <p class="location" data-profile="location">Toronto, Canada</p>
+        <a class="button primary" data-profile-cv href="assets/docs/sample-cv.txt">Download CV</a>
+      </div>
+
+      <div class="bio-content">
+        <h2>Bio</h2>
+        <p data-profile="bio">This section tells the story of my journey in game development, my influences, and what drives me to create.</p>
+        <div class="skills-section">
+          <h2>Skills</h2>
+          <ul class="tag-list" id="skillsList"></ul>
+        </div>
+        <div class="social-section">
+          <h2>Social Links</h2>
+          <div id="socialLinks" class="link-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="currentYear"></span> <span data-profile="name">Student Portfolio</span></p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

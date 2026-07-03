@@ -1,0 +1,18 @@
+{
+  "themeName": "Clean Resume",
+  "showFeaturedProjects": true,
+  "showProjectCategories": true,
+  "showProjectSkills": true,
+  "theme": "clean-resume",
+  "primaryColor": "#2563eb",
+  "secondaryColor": "#0f766e",
+  "accentColor": "#475569",
+  "backgroundColor": "#f8fafc",
+  "surfaceColor": "#ffffff",
+  "textColor": "#0f172a",
+  "mutedTextColor": "#64748b",
+  "headingFont": "Segoe UI",
+  "bodyFont": "Segoe UI",
+  "borderRadius": "8px",
+  "cardStyle": "minimal"
+}

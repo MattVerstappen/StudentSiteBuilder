@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Student Portfolio</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html" data-profile="name">Student Portfolio</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow" data-profile="role">PhD Candidate</p>
+      <h1>About <span data-profile="name">Emily</span></h1>
+      <p data-profile="shortBio">Learn about my research, academic background, and professional interests.</p>
+    </section>
+
+    <section class="section profile-layout">
+      <div class="profile-card">
+        <div class="avatar" data-profile-initials>EF</div>
+        <h2 data-profile="name">Emily Foster</h2>
+        <p data-profile="role">PhD Candidate in Computer Science</p>
+        <p class="location" data-profile="location">Seattle, WA</p>
+        <div class="profile-actions">
+          <a class="button primary" data-profile-cv href="assets/docs/sample-cv.txt">Download CV</a>
+          <a class="button secondary" href="contact.html">Contact Me</a>
+        </div>
+        <div class="profile-publications">
+          <p class="label">Selected Publications</p>
+          <ul>
+            <li>CHI 2024: Algorithmic Transparency in Hiring</li>
+            <li>CSCW 2023: Privacy Mental Models</li>
+            <li>FAccT 2023: Fairness Dashboard</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bio-content">
+        <h2>Biography</h2>
+        <p data-profile="bio">I'm Emily, a PhD candidate in Computer Science at the University of Washington. My research focuses on human-computer interaction, algorithmic fairness, and usable privacy. I use mixed methods — combining qualitative interviews, quantitative experiments, and computational analysis — to understand how people interact with algorithms and how we can design more equitable systems. I've published at CHI, CSCW, and FAccT, and I'm currently working on my dissertation about transparency in algorithmic decision-making.</p>
+
+        <h2>Education</h2>
+        <div class="education-item">
+          <h3>University of Washington</h3>
+          <p class="meta">PhD in Computer Science, 2021–present</p>
+          <p>Advisor: Dr. Jane Smith. Dissertation: "Transparency in Algorithmic Decision-Making: Understanding, Design, and Equity."</p>
+        </div>
+        <div class="education-item">
+          <h3>Stanford University</h3>
+          <p class="meta">B.S. in Computer Science, 2017–2021</p>
+          <p>Minor in Psychology. Thesis: "Understanding User Perceptions of Algorithmic Recommendations."</p>
+        </div>
+
+        <div class="skills-section">
+          <h2>Research Methods &amp; Skills</h2>
+          <ul class="tag-list" id="skillsList"></ul>
+        </div>
+
+        <div class="social-section">
+          <h2>Academic Profiles</h2>
+          <div id="socialLinks" class="link-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="currentYear"></span> <span data-profile="name">Student Portfolio</span></p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

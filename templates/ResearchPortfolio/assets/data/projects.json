@@ -1,0 +1,94 @@
+[
+  {
+    "id": "space-shooter",
+    "title": "Algorithmic Transparency in Hiring",
+    "category": "Dissertation Research",
+    "summary": "A mixed-methods study exploring how job applicants understand and evaluate algorithmic hiring systems.",
+    "description": "This dissertation research examines how job applicants perceive algorithmic hiring tools. Through 45 semi-structured interviews and a survey of 500 participants, I investigated what information applicants want about algorithmic decision-making, how they assess fairness, and what design interventions could improve transparency. The study contributes a framework for algorithmic transparency in high-stakes settings and design recommendations for hiring platforms.",
+    "skills": ["Qualitative Research", "Surveys", "Thematic Analysis", "HCI"],
+    "featured": true,
+    "accentColor": "#1a3a5c",
+    "image": "assets/images/projects/transparency.jpg",
+    "images": [
+      "assets/images/projects/transparency-1.jpg",
+      "assets/images/projects/transparency-2.jpg"
+    ],
+    "links": [
+      {
+        "label": "Read Paper (PDF)",
+        "url": "assets/docs/transparency-paper.pdf"
+      },
+      {
+        "label": "CHI 2024 Presentation",
+        "url": "https://example.com/chi2024"
+      }
+    ]
+  },
+  {
+    "id": "fairness-dashboard",
+    "title": "Fairness Dashboard",
+    "category": "Software Prototype",
+    "summary": "An interactive tool for exploring algorithmic fairness metrics in real-time.",
+    "description": "Fairness Dashboard is a web-based prototype that allows users to upload datasets, select fairness metrics, and visualize disparities across demographic groups. The tool is designed to make fairness concepts accessible to non-experts and support participatory auditing of algorithmic systems. I developed the prototype using Python (Flask) and D3.js, and evaluated it through user studies with 20 practitioners.",
+    "skills": ["Python", "Flask", "D3.js", "UI/UX", "User Studies"],
+    "featured": true,
+    "accentColor": "#2d6a8f",
+    "image": "assets/images/projects/fairness-dashboard.jpg",
+    "images": [
+      "assets/images/projects/fairness-dashboard-1.jpg"
+    ],
+    "links": [
+      {
+        "label": "Live Demo",
+        "url": "https://fairness-dashboard.example.edu"
+      },
+      {
+        "label": "Source Code",
+        "url": "https://github.com/emily-foster/fairness-dashboard"
+      }
+    ]
+  },
+  {
+    "id": "privacy-mental-models",
+    "title": "Privacy Mental Models",
+    "category": "Case Study",
+    "summary": "An interview study investigating how users conceptualise data privacy and consent.",
+    "description": "This case study explores how people understand data privacy in the context of smart home devices. I conducted 30 in-depth interviews with smart home users and analysed their mental models of data collection, sharing, and control. The findings reveal significant gaps between users' expectations and actual data practices, with implications for consent interface design.",
+    "skills": ["Interviews", "Mental Models", "Thematic Analysis", "Privacy"],
+    "featured": true,
+    "accentColor": "#8b5e3c",
+    "image": "assets/images/projects/privacy-study.jpg",
+    "images": [
+      "assets/images/projects/privacy-study-1.jpg",
+      "assets/images/projects/privacy-study-2.jpg"
+    ],
+    "links": [
+      {
+        "label": "Read Case Study",
+        "url": "assets/docs/privacy-mental-models.pdf"
+      }
+    ]
+  },
+  {
+    "id": "bias-audit-tool",
+    "title": "Bias Audit Tool",
+    "category": "Technical Report",
+    "summary": "A command-line tool for auditing bias in classification models with explainable reports.",
+    "description": "This technical report describes a bias audit tool I developed for evaluating fairness in binary classification models. The tool computes a suite of fairness metrics (demographic parity, equal opportunity, equalized odds) and generates an interactive HTML report with visualisations and recommendations. The tool is designed for data scientists and compliance teams.",
+    "skills": ["Python", "Scikit-learn", "Fairness Metrics", "Technical Writing"],
+    "featured": false,
+    "accentColor": "#5a7d9a",
+    "image": "assets/images/projects/bias-audit.jpg",
+    "images": [],
+    "links": [
+      {
+        "label": "Technical Report",
+        "url": "assets/docs/bias-audit-report.pdf"
+      },
+      {
+        "label": "GitHub Repo",
+        "url": "https://github.com/emily-foster/bias-audit"
+      }
+    ]
+  }
+]

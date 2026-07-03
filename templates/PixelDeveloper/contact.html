@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Student Portfolio</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="pixel-container">
+    <header class="site-header">
+      <div class="header-left">
+        <span class="status-led active"></span>
+        <a class="logo" href="index.html" data-profile="name">~/student</a>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">[home]</a>
+        <a href="about.html">[about]</a>
+        <a href="projects.html">[projects]</a>
+        <a href="contact.html">[contact]</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero contact-hero">
+        <p class="eyebrow">$ mail</p>
+        <h1>Get in Touch</h1>
+        <p>Send a message, propose a collab, or just say hello.</p>
+      </section>
+
+      <section class="section contact-layout">
+        <div class="panel contact-panel">
+          <div class="panel-header">
+            <span class="panel-title">~ /email</span>
+            <span class="panel-status">[active]</span>
+          </div>
+          <div class="panel-body contact-item">
+            <p><a class="text-link" data-profile-email href="mailto:student@example.com">student@example.com</a></p>
+            <p class="meta">response time: ~24h</p>
+          </div>
+        </div>
+
+        <div class="panel contact-panel">
+          <div class="panel-header">
+            <span class="panel-title">~ /social</span>
+            <span class="panel-status">[online]</span>
+          </div>
+          <div class="panel-body contact-item">
+            <div id="contactLinks" class="link-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-line">
+        <span>© <span id="currentYear"></span> <span data-profile="name">Student Portfolio</span></span>
+        <span>|</span>
+        <span>v1.0</span>
+        <span>|</span>
+        <span>pixel-perfect</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1032 @@
+<Window x:Class="StudentSiteBuilder.App.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="StudentSiteBuilder" Height="760" Width="1120"
+        MinHeight="660" MinWidth="920">
+    <Window.Resources>
+        <Style x:Key="PanelStyle" TargetType="Border">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#DCE2EA" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="20" />
+            <Setter Property="Margin" Value="0,0,0,18" />
+        </Style>
+        <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="#172033" />
+        </Style>
+        <Style x:Key="DescriptionStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#5F6B7A" />
+            <Setter Property="Margin" Value="0,4,0,16" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="FieldLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="#F6F7FB">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Background="#172033" Padding="28,22">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Text="StudentSiteBuilder" Foreground="White" FontSize="28" FontWeight="Bold" />
+                    <TextBlock Text="Version 14 - student-friendly workspace for creating and editing portfolio websites"
+                               Foreground="#C9D3E1" FontSize="14" Margin="0,4,0,0" />
+                </StackPanel>
+                <Button DockPanel.Dock="Right" Content="About" Command="{Binding ShowAboutCommand}"
+                        MinWidth="90" MinHeight="36" Margin="20,0,0,0" />
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Row="1" Background="#FFFFFF" BorderBrush="#DCE2EA" BorderThickness="0,0,0,1" Padding="24,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.7*" />
+                    <ColumnDefinition Width="0.9*" />
+                    <ColumnDefinition Width="0.9*" />
+                    <ColumnDefinition Width="1.6*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,18,0">
+                    <TextBlock Text="Selected Website" FontWeight="Bold" Foreground="#172033" />
+                    <TextBlock Text="{Binding SelectedFolderDisplay}" Foreground="#5F6B7A"
+                               TextTrimming="CharacterEllipsis" ToolTip="{Binding SelectedFolderDisplay}" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="0,0,18,0">
+                    <TextBlock Text="Folder Status" FontWeight="Bold" Foreground="#172033" />
+                    <TextBlock Text="{Binding FolderValidityDisplay}" Foreground="#3157D5" FontWeight="SemiBold" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Margin="0,0,18,0">
+                    <TextBlock Text="Template Safety" FontWeight="Bold" Foreground="#172033" />
+                    <TextBlock Text="{Binding ReusableTemplateDisplay}" Foreground="#5F6B7A" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="3" Margin="0,0,18,0">
+                    <TextBlock Text="Latest Message" FontWeight="Bold" Foreground="#172033" />
+                    <TextBlock Text="{Binding StatusMessage}" Foreground="#3157D5"
+                               TextWrapping="Wrap" MaxHeight="46" />
+                </StackPanel>
+
+                <Button Grid.Column="4" Content="Preview Website" Command="{Binding OpenWebsitePreviewCommand}"
+                        MinWidth="130" MinHeight="38" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <TabControl Grid.Row="2" Margin="24" Background="Transparent">
+            <TabItem Header="Dashboard">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="4,18,4,4">
+                        <Border Style="{StaticResource PanelStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Dashboard" Style="{StaticResource SectionTitleStyle}" />
+                                <TextBlock Text="Start here. Create a new portfolio website, open an existing one, then use the tabs to edit content and prepare for publishing."
+                                           Style="{StaticResource DescriptionStyle}" />
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0" Background="#F6F7FB" BorderBrush="#DCE2EA" BorderThickness="1"
+                                            CornerRadius="8" Padding="16" Margin="0,0,10,0">
+                                        <StackPanel>
+                                            <TextBlock Text="1. Create or Open" FontWeight="Bold" FontSize="16" />
+                                            <TextBlock Text="No website selected yet? Use the Create / Open Website tab to begin."
+                                                       Foreground="#5F6B7A" TextWrapping="Wrap" Margin="0,6,0,12" />
+                                            <Button Content="Create Website" Command="{Binding CreateNewWebsiteCommand}" MinHeight="34" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border Grid.Column="1" Background="#F6F7FB" BorderBrush="#DCE2EA" BorderThickness="1"
+                                            CornerRadius="8" Padding="16" Margin="10,0">
+                                        <StackPanel>
+                                            <TextBlock Text="2. Edit Content" FontWeight="Bold" FontSize="16" />
+                                            <TextBlock Text="Update profile details, social links, projects, images, and settings."
+                                                       Foreground="#5F6B7A" TextWrapping="Wrap" Margin="0,6,0,12" />
+                                            <Button Content="Save Profile" Command="{Binding SaveProfileCommand}" MinHeight="34" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border Grid.Column="2" Background="#F6F7FB" BorderBrush="#DCE2EA" BorderThickness="1"
+                                            CornerRadius="8" Padding="16" Margin="10,0,0,0">
+                                        <StackPanel>
+                                            <TextBlock Text="3. Preview and Publish" FontWeight="Bold" FontSize="16" />
+                                            <TextBlock Text="Preview the static site, update the README, then publish with GitHub Desktop."
+                                                       Foreground="#5F6B7A" TextWrapping="Wrap" Margin="0,6,0,12" />
+                                            <Button Content="Preview Website" Command="{Binding OpenWebsitePreviewCommand}" MinHeight="34" />
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource PanelStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Current Website Summary" Style="{StaticResource SectionTitleStyle}" />
+                                <TextBlock Text="Use this quick check before editing. If the folder is invalid, editing actions are disabled until you choose a valid website."
+                                           Style="{StaticResource DescriptionStyle}" />
+                                <TextBlock Text="{Binding SelectedFolderDisplay}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding FolderValidityDisplay}" Foreground="#3157D5" Margin="0,8,0,0" />
+                                <TextBlock Text="{Binding ReusableTemplateDisplay}" Foreground="#5F6B7A" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Template Browser">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="4,18,4,4">
+                        <Border Style="{StaticResource PanelStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Template Preview Gallery" Style="{StaticResource SectionTitleStyle}" />
+                                <TextBlock Text="Templates control the website layout and overall page structure. Theme presets control colours, fonts, and card styling. After choosing a template, students can still edit profile details, projects, images, social links, and theme settings in the generated website."
+                                           Style="{StaticResource DescriptionStyle}" />
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.2*" />
+                                        <ColumnDefinition Width="1.4*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0" Background="#F6F7FB" BorderBrush="#DCE2EA" BorderThickness="1"
+                                            CornerRadius="8" Padding="14" Margin="0,0,12,0">
+                                        <StackPanel>
+                                            <TextBlock Text="Available Templates" FontWeight="Bold" FontSize="16" Margin="0,0,0,8" />
+                                            <TextBlock Text="Select a template here, then use Quick Start or Create / Open Website to create a site from it."
+                                                       Foreground="#5F6B7A" TextWrapping="Wrap" Margin="0,0,0,12" />
+                                            <ListBox ItemsSource="{Binding Templates}"
+                                                     SelectedItem="{Binding SelectedTemplate, UpdateSourceTrigger=PropertyChanged}"
+                                                     MinHeight="390">
+                                                <ListBox.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Border BorderBrush="#DCE2EA" BorderThickness="1" CornerRadius="8"
+                                                                Padding="12" Margin="0,4" Background="White">
+                                                            <StackPanel>
+                                                                <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="15" />
+                                                                <TextBlock Text="{Binding Category}" Foreground="#3157D5" FontWeight="SemiBold" Margin="0,3,0,0" />
+                                                                <TextBlock Text="{Binding Description}" Foreground="#5F6B7A" TextWrapping="Wrap" Margin="0,5,0,0" />
+                                                                <TextBlock Text="{Binding SupportSummary}" Foreground="#172033" Margin="0,7,0,0" />
+                                                                <TextBlock Text="{Binding ReadinessSummary}" Foreground="#3157D5" FontWeight="SemiBold" Margin="0,4,0,0" />
+                                                            </StackPanel>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </ListBox.ItemTemplate>
+                                            </ListBox>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border Grid.Column="1" Background="#FFFFFF" BorderBrush="#DCE2EA" BorderThickness="1"
+                                            CornerRadius="8" Padding="16">
+                                        <StackPanel>
+                                            <TextBlock Text="Selected Template" FontWeight="Bold" FontSize="18" />
+                                            <TextBlock Text="{Binding SelectedTemplateDescription}" Foreground="#5F6B7A"
+                                                       TextWrapping="Wrap" Margin="0,8,0,0" />
+                                            <TextBlock Text="{Binding SelectedTemplateSupport}" Foreground="#3157D5"
+                                                       FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,8,0,0" />
+                                            <TextBlock Text="{Binding SelectedTemplateFolderDisplay}" Foreground="#5F6B7A"
+                                                       TextWrapping="Wrap" Margin="0,6,0,0" />
+                                            <TextBlock Text="{Binding SelectedTemplateValidationDisplay}" Foreground="#A15C00"
+                                                       TextWrapping="Wrap" Margin="0,10,0,0" />
+
+                                            <Border Background="#F6F7FB" BorderBrush="#DCE2EA" BorderThickness="1"
+                                                    CornerRadius="8" Padding="14" Margin="0,16,0,0" MinHeight="190">
+                                                <StackPanel>
+                                                    <TextBlock Text="Preview" FontWeight="Bold" FontSize="16" />
+                                                    <Image Source="{Binding SelectedTemplate.PreviewImagePath}"
+                                                           MaxHeight="220" Stretch="Uniform" Margin="0,10,0,10" />
+                                                    <TextBlock Text="{Binding SelectedTemplatePreviewDisplay}"
+                                                               Foreground="#5F6B7A" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                            </Border>
+
+                                            <Border Background="#EFF4FF" BorderBrush="#C8D7FF" BorderThickness="1"
+                                                    CornerRadius="8" Padding="14" Margin="0,16,0,0">
+                                                <TextBlock Text="This selected template is shared by Quick Start and Create / Open Website. Previewing or selecting a template does not change the reusable source template files."
+                                                           Foreground="#172033" TextWrapping="Wrap" />
+                                            </Border>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Quick Start">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="4,18,4,4">
+                        <Border Style="{StaticResource PanelStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Quick Start Website Wizard" Style="{StaticResource SectionTitleStyle}" />
+                                <TextBlock Text="Create a first portfolio website in one guided pass. Choose a template, add basic profile details, pick a theme, optionally add a first project and starter files, then create the generated website."
+                                           Style="{StaticResource DescriptionStyle}" />
+
+                                <Grid Margin="0,0,0,14">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="170" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Text="Template" Style="{StaticResource FieldLabelStyle}" />
+                                    <ComboBox Grid.Column="1"
+                                              ItemsSource="{Binding Templates}"
+                                              SelectedItem="{Binding SelectedTemplate, UpdateSourceTrigger=PropertyChanged}"
+                                              DisplayMemberPath="Name"
+                                              MinHeight="34" />
+                                    <TextBlock Grid.Row="1" Grid.Column="1"
+                                               Text="{Binding SelectedTemplateDescription}"
+                                               Foreground="#5F6B7A" TextWrapping="Wrap" Margin="0,6,0,0" />
+                                    <TextBlock Grid.Row="2" Grid.Column="1"
+                                               Text="{Binding SelectedTemplateValidationDisplay}"
+                                               Foreground="#A15C00" TextWrapping="Wrap" Margin="0,4,0,0" />
+
+                                    <TextBlock Grid.Row="3" Text="Destination Folder" Style="{StaticResource FieldLabelStyle}" Margin="0,12,0,0" />
+                                    <Grid Grid.Row="3" Grid.Column="1" Margin="0,12,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Text="{Binding NewWebsiteFolder, UpdateSourceTrigger=PropertyChanged}"
+                                                 MinHeight="34" VerticalContentAlignment="Center" />
+                                        <Button Grid.Column="1" Content="Choose Destination"
+                                                Command="{Binding ChooseNewWebsiteFolderCommand}"
+                                                MinWidth="150" Margin="10,0,0,0" />
+                                    </Grid>
+
+                                    <TextBlock Grid.Row="4" Grid.Column="1"
+                                               Text="The wizard copies the selected template into this folder, then writes your starter content into the generated website."
+                                               Foreground="#5F6B7A" TextWrapping="Wrap" Margin="0,6,0,0" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource PanelStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="170" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="170" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.ColumnSpan="4" Text="Basic Profile" Style="{StaticResource SectionTitleStyle}" />
+                                <TextBlock Grid.Row="1" Grid.ColumnSpan="4"
+                                           Text="These details are saved into the generated website's assets/data/profile.json."
+                                           Style="{StaticResource DescriptionStyle}" />
+
+                                <TextBlock Grid.Row="2" Text="Name" Style="{StaticResource FieldLabelStyle}" />
+                                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding QuickStartName, UpdateSourceTrigger=PropertyChanged}" MinHeight="34" />
+                                <TextBlock Grid.Row="2" Grid.Column="2" Text="Role / Title" Style="{StaticResource FieldLabelStyle}" Margin="16,0,0,0" />
+                                <TextBox Grid.Row="2" Grid.Column="3" Text="{Binding QuickStartRole, UpdateSourceTrigger=PropertyChanged}" MinHeight="34" />
+
+                                <TextBlock Grid.Row="3" Text="Email" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding QuickStartEmail, UpdateSourceTrigger=PropertyChanged}" MinHeight="34" Margin="0,10,0,0" />
+
+                                <TextBlock Grid.Row="4" Text="Short Bio" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                <TextBox Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3"
+                                         Text="{Binding QuickStartBio, UpdateSourceTrigger=PropertyChanged}"
+                                         AcceptsReturn="True" TextWrapping="Wrap" MinHeight="76" Margin="0,10,0,0" />
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource PanelStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="170" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.ColumnSpan="2" Text="Theme Preset" Style="{StaticResource SectionTitleStyle}" />
+                                <TextBlock Grid.Row="1" Grid.ColumnSpan="2"
+                                           Text="Choose a built-in starting style. The wizard saves the preset into the generated website's assets/data/settings.json."
+                                           Style="{StaticResource DescriptionStyle}" />
+                                <ComboBox Grid.Row="2" Grid.Column="1"
+                                          ItemsSource="{Binding ThemePresetNames}"
+                                          SelectedItem="{Binding SelectedThemePreset, UpdateSourceTrigger=PropertyChanged}"
+                                          MinHeight="34" />
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource PanelStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="170" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="170" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.ColumnSpan="4" Text="Optional First Project" Style="{StaticResource SectionTitleStyle}" />
+                                <TextBlock Grid.Row="1" Grid.ColumnSpan="4"
+                                           Text="Add a starter project now, or leave these blank and add projects later in the Projects tab."
+                                           Style="{StaticResource DescriptionStyle}" />
+
+                                <TextBlock Grid.Row="2" Text="Project Title" Style="{StaticResource FieldLabelStyle}" />
+                                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding QuickStartProjectTitle, UpdateSourceTrigger=PropertyChanged}" MinHeight="34" />
+                                <TextBlock Grid.Row="2" Grid.Column="2" Text="Category" Style="{StaticResource FieldLabelStyle}" Margin="16,0,0,0" />
+                                <TextBox Grid.Row="2" Grid.Column="3" Text="{Binding QuickStartProjectCategory, UpdateSourceTrigger=PropertyChanged}" MinHeight="34" />
+
+                                <TextBlock Grid.Row="3" Text="Project Summary" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                <TextBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3"
+                                         Text="{Binding QuickStartProjectSummary, UpdateSourceTrigger=PropertyChanged}"
+                                         AcceptsReturn="True" TextWrapping="Wrap" MinHeight="70" Margin="0,10,0,0" />
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource PanelStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="170" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.ColumnSpan="3" Text="Optional Files" Style="{StaticResource SectionTitleStyle}" />
+                                <TextBlock Grid.Row="1" Grid.ColumnSpan="3"
+                                           Text="Choose a profile image or CV now, or add them later in the Assets tab."
+                                           Style="{StaticResource DescriptionStyle}" />
+
+                                <TextBlock Grid.Row="2" Text="Profile Image" Style="{StaticResource FieldLabelStyle}" />
+                                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding QuickStartProfileImagePath}" IsReadOnly="True" MinHeight="34" />
+                                <Button Grid.Row="2" Grid.Column="2" Content="Choose Profile Image"
+                                        Command="{Binding QuickStartChooseProfileImageCommand}" MinWidth="160" Margin="10,0,0,0" />
+
+                                <TextBlock Grid.Row="3" Text="CV / Document" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding QuickStartCvPath}" IsReadOnly="True" MinHeight="34" Margin="0,10,0,0" />
+                                <Button Grid.Row="3" Grid.Column="2" Content="Choose CV"
+                                        Command="{Binding QuickStartChooseCvCommand}" MinWidth="160" Margin="10,10,0,0" />
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource PanelStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Create Website" Style="{StaticResource SectionTitleStyle}" />
+                                <TextBlock Text="This creates the website first, then saves your profile, theme, optional project, and optional files into the generated website folder. It does not publish to GitHub."
+                                           Style="{StaticResource DescriptionStyle}" />
+                                <Button Content="Create Website With Quick Start"
+                                        Command="{Binding QuickStartCreateWebsiteCommand}"
+                                        MinHeight="42" MinWidth="240" FontWeight="Bold" HorizontalAlignment="Left" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Create / Open Website">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="4,18,4,4">
+                        <Border Style="{StaticResource PanelStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Create a New Website" Style="{StaticResource SectionTitleStyle}" />
+                                <TextBlock Text="Choose a template and an empty or test folder. The app copies the selected reusable template into that folder."
+                                           Style="{StaticResource DescriptionStyle}" />
+
+                                <Grid Margin="0,0,0,14">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="170" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Text="Template" Style="{StaticResource FieldLabelStyle}" />
+                                    <ComboBox Grid.Column="1"
+                                              ItemsSource="{Binding Templates}"
+                                              SelectedItem="{Binding SelectedTemplate, UpdateSourceTrigger=PropertyChanged}"
+                                              DisplayMemberPath="Name"
+                                              MinHeight="34" />
+                                    <TextBlock Grid.Row="1" Grid.Column="1"
+                                               Text="{Binding SelectedTemplateDescription}"
+                                               Foreground="#5F6B7A" TextWrapping="Wrap" Margin="0,6,0,0" />
+                                    <TextBlock Grid.Row="2" Grid.Column="1"
+                                               Text="{Binding SelectedTemplateSupport}"
+                                               Foreground="#3157D5" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                    <TextBlock Grid.Row="3" Grid.Column="1"
+                                               Text="{Binding SelectedTemplateValidationDisplay}"
+                                               Foreground="#A15C00" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                </Grid>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox Text="{Binding NewWebsiteFolder, UpdateSourceTrigger=PropertyChanged}"
+                                             MinHeight="36" VerticalContentAlignment="Center" />
+                                    <Button Grid.Column="1" Content="Choose Destination" Command="{Binding ChooseNewWebsiteFolderCommand}"
+                                            MinWidth="140" Margin="10,0,0,0" />
+                                    <Button Grid.Column="2" Content="Create Website" Command="{Binding CreateNewWebsiteCommand}"
+                                            MinWidth="130" Margin="10,0,0,0" FontWeight="Bold" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource PanelStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Open an Existing Website" Style="{StaticResource SectionTitleStyle}" />
+                                <TextBlock Text="Choose a folder that contains index.html and the required assets files. Create a new website first if you are not sure."
+                                           Style="{StaticResource DescriptionStyle}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox Text="{Binding SelectedFolder, UpdateSourceTrigger=PropertyChanged}"
+                                             MinHeight="36" VerticalContentAlignment="Center" />
+                                    <Button Grid.Column="1" Content="Choose Folder" Command="{Binding ChooseFolderCommand}"
+                                            MinWidth="120" Margin="10,0,0,0" />
+                                    <Button Grid.Column="2" Content="Validate and Load" Command="{Binding LoadFolderCommand}"
+                                            MinWidth="140" Margin="10,0,0,0" />
+                                    <Button Grid.Column="3" Content="Preview Website" Command="{Binding OpenWebsitePreviewCommand}"
+                                            MinWidth="130" Margin="10,0,0,0" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Profile">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="4,18,4,4">
+                        <Border Style="{StaticResource PanelStyle}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="170" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.ColumnSpan="2" Text="Profile Editor" Style="{StaticResource SectionTitleStyle}" />
+                                <TextBlock Grid.Row="1" Grid.ColumnSpan="2"
+                                           Text="Edit the main student profile loaded from assets/data/profile.json. No website selected yet? Open or create one first."
+                                           Style="{StaticResource DescriptionStyle}" />
+
+                                <TextBlock Grid.Row="2" Text="Name" Style="{StaticResource FieldLabelStyle}" />
+                                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                                         IsEnabled="{Binding CanEditProfile}" MinHeight="34" />
+
+                                <TextBlock Grid.Row="3" Text="Role" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding Role, UpdateSourceTrigger=PropertyChanged}"
+                                         IsEnabled="{Binding CanEditProfile}" MinHeight="34" Margin="0,10,0,0" />
+
+                                <TextBlock Grid.Row="4" Text="Tagline" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding Tagline, UpdateSourceTrigger=PropertyChanged}"
+                                         IsEnabled="{Binding CanEditProfile}" MinHeight="34" Margin="0,10,0,0" />
+
+                                <TextBlock Grid.Row="5" Text="Email" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"
+                                         IsEnabled="{Binding CanEditProfile}" MinHeight="34" Margin="0,10,0,0" />
+
+                                <TextBlock Grid.Row="6" Text="Location" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding Location, UpdateSourceTrigger=PropertyChanged}"
+                                         IsEnabled="{Binding CanEditProfile}" MinHeight="34" Margin="0,10,0,0" />
+
+                                <Grid Grid.Row="7" Grid.ColumnSpan="2" Margin="0,16,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                        <TextBlock Text="Bio" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                        <TextBox Text="{Binding Bio, UpdateSourceTrigger=PropertyChanged}"
+                                                 IsEnabled="{Binding CanEditProfile}" AcceptsReturn="True"
+                                                 TextWrapping="Wrap" MinHeight="150" VerticalScrollBarVisibility="Auto" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                        <TextBlock Text="Skills" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                        <TextBox Text="{Binding SkillsText, UpdateSourceTrigger=PropertyChanged}"
+                                                 IsEnabled="{Binding CanEditProfile}" AcceptsReturn="True"
+                                                 TextWrapping="Wrap" MinHeight="150" VerticalScrollBarVisibility="Auto" />
+                                        <TextBlock Text="Enter one skill per line, or separate skills with commas."
+                                                   Foreground="#5F6B7A" Margin="0,6,0,0" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <StackPanel Grid.Row="8" Grid.ColumnSpan="2" Orientation="Horizontal"
+                                            HorizontalAlignment="Right" Margin="0,18,0,0">
+                                    <Button Content="Save Profile" Command="{Binding SaveProfileCommand}"
+                                            MinWidth="140" MinHeight="40" FontWeight="Bold" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Social Links">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="4,18,4,4">
+                        <Border Style="{StaticResource PanelStyle}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.ColumnSpan="2">
+                                    <TextBlock Text="Social Links / Contact Editor" Style="{StaticResource SectionTitleStyle}" />
+                                    <TextBlock Text="Add portfolio links students commonly use. Blank links are safely skipped on the generated website."
+                                               Style="{StaticResource DescriptionStyle}" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,12">
+                                    <TextBlock Text="Email" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                    <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"
+                                             IsEnabled="{Binding CanEditSocialLinks}" MinHeight="34" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,10,0">
+                                    <TextBlock Text="GitHub" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                    <TextBox Text="{Binding GitHubUrl, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditSocialLinks}" MinHeight="34" />
+                                    <TextBlock Text="LinkedIn" FontWeight="SemiBold" Margin="0,10,0,6" />
+                                    <TextBox Text="{Binding LinkedInUrl, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditSocialLinks}" MinHeight="34" />
+                                    <TextBlock Text="itch.io" FontWeight="SemiBold" Margin="0,10,0,6" />
+                                    <TextBox Text="{Binding ItchUrl, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditSocialLinks}" MinHeight="34" />
+                                    <TextBlock Text="ArtStation" FontWeight="SemiBold" Margin="0,10,0,6" />
+                                    <TextBox Text="{Binding ArtStationUrl, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditSocialLinks}" MinHeight="34" />
+                                    <TextBlock Text="Behance" FontWeight="SemiBold" Margin="0,10,0,6" />
+                                    <TextBox Text="{Binding BehanceUrl, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditSocialLinks}" MinHeight="34" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="2" Grid.Column="1" Margin="10,0,0,0">
+                                    <TextBlock Text="Portfolio" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                    <TextBox Text="{Binding PortfolioUrl, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditSocialLinks}" MinHeight="34" />
+                                    <TextBlock Text="Website" FontWeight="SemiBold" Margin="0,10,0,6" />
+                                    <TextBox Text="{Binding WebsiteUrl, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditSocialLinks}" MinHeight="34" />
+                                    <TextBlock Text="YouTube" FontWeight="SemiBold" Margin="0,10,0,6" />
+                                    <TextBox Text="{Binding YouTubeUrl, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditSocialLinks}" MinHeight="34" />
+                                    <TextBlock Text="Instagram" FontWeight="SemiBold" Margin="0,10,0,6" />
+                                    <TextBox Text="{Binding InstagramUrl, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanEditSocialLinks}" MinHeight="34" />
+                                </StackPanel>
+
+                                <TextBlock Grid.Row="3" Grid.ColumnSpan="2"
+                                           Text="No website selected yet? Create or open a website before editing contact links."
+                                           Foreground="#5F6B7A" Margin="0,12,0,0" TextWrapping="Wrap" />
+                                <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal"
+                                            HorizontalAlignment="Right" Margin="0,16,0,0">
+                                    <Button Content="Save Social Links" Command="{Binding SaveSocialLinksCommand}"
+                                            MinWidth="160" MinHeight="38" FontWeight="Bold" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Projects">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="4,18,4,4">
+                        <Border Style="{StaticResource PanelStyle}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="Project Manager" Style="{StaticResource SectionTitleStyle}" />
+                                    <TextBlock Text="Add, edit, feature, or remove portfolio projects. No project selected? Choose one from the list or add a new project."
+                                               Style="{StaticResource DescriptionStyle}" />
+                                </StackPanel>
+
+                                <Grid Grid.Row="1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.05*" />
+                                        <ColumnDefinition Width="1.25*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                        <TextBlock Text="Projects" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                        <ListView ItemsSource="{Binding Projects}" SelectedItem="{Binding SelectedProject}"
+                                                  IsEnabled="{Binding CanEditProjects}" MinHeight="280">
+                                            <ListView.View>
+                                                <GridView>
+                                                    <GridViewColumn Header="Title" DisplayMemberBinding="{Binding Title}" Width="190" />
+                                                    <GridViewColumn Header="Category" DisplayMemberBinding="{Binding Category}" Width="140" />
+                                                    <GridViewColumn Header="Featured" DisplayMemberBinding="{Binding Featured}" Width="80" />
+                                                </GridView>
+                                            </ListView.View>
+                                        </ListView>
+                                        <TextBlock Text="No website selected yet? Project editing is disabled until a valid website is loaded."
+                                                   Foreground="#5F6B7A" Margin="0,8,0,0" TextWrapping="Wrap" />
+                                    </StackPanel>
+
+                                    <Grid Grid.Column="1" Margin="12,0,0,0">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="150" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Text="Project ID" Style="{StaticResource FieldLabelStyle}" />
+                                        <TextBox Grid.Column="1" Text="{Binding ProjectId, UpdateSourceTrigger=PropertyChanged}"
+                                                 IsEnabled="{Binding CanEditSelectedProject}" MinHeight="34" />
+                                        <TextBlock Grid.Row="1" Text="Title" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                        <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding ProjectTitle, UpdateSourceTrigger=PropertyChanged}"
+                                                 IsEnabled="{Binding CanEditSelectedProject}" MinHeight="34" Margin="0,10,0,0" />
+                                        <TextBlock Grid.Row="2" Text="Category" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                        <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding ProjectCategory, UpdateSourceTrigger=PropertyChanged}"
+                                                 IsEnabled="{Binding CanEditSelectedProject}" MinHeight="34" Margin="0,10,0,0" />
+                                        <TextBlock Grid.Row="3" Text="Featured" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                        <CheckBox Grid.Row="3" Grid.Column="1" IsChecked="{Binding ProjectFeatured, UpdateSourceTrigger=PropertyChanged}"
+                                                  IsEnabled="{Binding CanEditSelectedProject}" VerticalAlignment="Center" Margin="0,10,0,0" />
+
+                                        <Grid Grid.Row="4" Grid.ColumnSpan="2" Margin="0,16,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                                <TextBlock Text="Short Description" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                                <TextBox Text="{Binding ProjectShortDescription, UpdateSourceTrigger=PropertyChanged}"
+                                                         IsEnabled="{Binding CanEditSelectedProject}" AcceptsReturn="True"
+                                                         TextWrapping="Wrap" MinHeight="110" VerticalScrollBarVisibility="Auto" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                                <TextBlock Text="Technologies" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                                <TextBox Text="{Binding ProjectTechnologiesText, UpdateSourceTrigger=PropertyChanged}"
+                                                         IsEnabled="{Binding CanEditSelectedProject}" AcceptsReturn="True"
+                                                         TextWrapping="Wrap" MinHeight="110" VerticalScrollBarVisibility="Auto" />
+                                                <TextBlock Text="Enter one technology per line, or separate with commas."
+                                                           Foreground="#5F6B7A" Margin="0,6,0,0" />
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <StackPanel Grid.Row="5" Grid.ColumnSpan="2" Margin="0,16,0,0">
+                                            <TextBlock Text="Description" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                            <TextBox Text="{Binding ProjectDescription, UpdateSourceTrigger=PropertyChanged}"
+                                                     IsEnabled="{Binding CanEditSelectedProject}" AcceptsReturn="True"
+                                                     TextWrapping="Wrap" MinHeight="130" VerticalScrollBarVisibility="Auto" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Grid>
+
+                                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+                                    <Button Content="Add Project" Command="{Binding AddProjectCommand}"
+                                            IsEnabled="{Binding CanEditProjects}" MinWidth="120" MinHeight="38" />
+                                    <Button Content="Save Project" Command="{Binding SaveProjectCommand}"
+                                            MinWidth="140" MinHeight="38" Margin="10,0,0,0" FontWeight="Bold" />
+                                    <Button Content="Remove Project" Command="{Binding RemoveProjectCommand}"
+                                            MinWidth="130" MinHeight="38" Margin="10,0,0,0" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Assets">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="4,18,4,4">
+                        <Border Style="{StaticResource PanelStyle}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="170" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.ColumnSpan="3">
+                                    <TextBlock Text="Asset Manager" Style="{StaticResource SectionTitleStyle}" />
+                                    <TextBlock Text="Copy safe images and documents into the selected website. Choose a project before adding a project image."
+                                               Style="{StaticResource DescriptionStyle}" />
+                                </StackPanel>
+
+                                <TextBlock Grid.Row="1" Text="Profile Image" Style="{StaticResource FieldLabelStyle}" />
+                                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding ProfileImagePath}" IsReadOnly="True"
+                                         MinHeight="34" VerticalContentAlignment="Center" />
+                                <Button Grid.Row="1" Grid.Column="2" Content="Choose Profile Image"
+                                        Command="{Binding ChooseProfileImageCommand}" MinWidth="160" Margin="10,0,0,0" />
+
+                                <TextBlock Grid.Row="2" Text="CV / Document" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding CvPath}" IsReadOnly="True"
+                                         MinHeight="34" VerticalContentAlignment="Center" Margin="0,10,0,0" />
+                                <Button Grid.Row="2" Grid.Column="2" Content="Choose CV / Document"
+                                        Command="{Binding ChooseCvDocumentCommand}" MinWidth="160" Margin="10,10,0,0" />
+
+                                <TextBlock Grid.Row="3" Text="Project Image" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding ProjectImagePath}" IsReadOnly="True"
+                                         MinHeight="34" VerticalContentAlignment="Center" Margin="0,10,0,0" />
+                                <Button Grid.Row="3" Grid.Column="2" Content="Choose Project Image"
+                                        Command="{Binding ChooseProjectImageCommand}" MinWidth="160" Margin="10,10,0,0" />
+
+                                <StackPanel Grid.Row="4" Grid.ColumnSpan="3" Margin="0,18,0,0">
+                                    <TextBlock Text="Project Gallery Images" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                    <TextBlock Text="Add screenshots, artwork, process images, or extra visuals for the selected project. No project selected? Choose one in the Projects tab first."
+                                               Foreground="#5F6B7A" TextWrapping="Wrap" Margin="0,0,0,10" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <ListBox ItemsSource="{Binding ProjectGalleryImages}"
+                                                 SelectedItem="{Binding SelectedGalleryImage}"
+                                                 IsEnabled="{Binding CanManageProjectAssets}"
+                                                 MinHeight="150" />
+
+                                        <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                            <Button Content="Add Gallery Images"
+                                                    Command="{Binding AddProjectGalleryImagesCommand}"
+                                                    MinWidth="160" MinHeight="34" />
+                                            <Button Content="Remove Selected"
+                                                    Command="{Binding RemoveProjectGalleryImageCommand}"
+                                                    MinWidth="160" MinHeight="34" Margin="0,8,0,0" />
+                                            <Button Content="Move Up"
+                                                    Command="{Binding MoveGalleryImageUpCommand}"
+                                                    MinWidth="160" MinHeight="34" Margin="0,8,0,0" />
+                                            <Button Content="Move Down"
+                                                    Command="{Binding MoveGalleryImageDownCommand}"
+                                                    MinWidth="160" MinHeight="34" Margin="0,8,0,0" />
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Theme Settings">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="4,18,4,4">
+                        <Border Style="{StaticResource PanelStyle}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="170" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="170" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.ColumnSpan="4" Text="Custom Theme Builder" Style="{StaticResource SectionTitleStyle}" />
+                                <TextBlock Grid.Row="1" Grid.ColumnSpan="4"
+                                           Text="Choose an original StudentSiteBuilder preset, then fine-tune colors, fonts, card style, and homepage display settings."
+                                           Style="{StaticResource DescriptionStyle}" />
+
+                                <TextBlock Grid.Row="2" Text="Preset" Style="{StaticResource FieldLabelStyle}" />
+                                <ComboBox Grid.Row="2" Grid.Column="1"
+                                          ItemsSource="{Binding ThemePresetNames}"
+                                          SelectedItem="{Binding SelectedThemePreset, UpdateSourceTrigger=PropertyChanged}"
+                                          IsEnabled="{Binding CanEditSettings}" MinHeight="34" />
+                                <StackPanel Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="10,0,0,0">
+                                    <Button Content="Apply Preset" Command="{Binding ApplyThemePresetCommand}"
+                                            MinWidth="120" MinHeight="34" />
+                                    <Button Content="Reset Theme Defaults" Command="{Binding ResetThemeDefaultsCommand}"
+                                            MinWidth="160" MinHeight="34" Margin="10,0,0,0" />
+                                    <Button Content="Preview Website" Command="{Binding OpenWebsitePreviewCommand}"
+                                            MinWidth="130" MinHeight="34" Margin="10,0,0,0" />
+                                </StackPanel>
+
+                                <TextBlock Grid.Row="3" Text="Theme Name" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding ThemeName, UpdateSourceTrigger=PropertyChanged}"
+                                         IsEnabled="{Binding CanEditSettings}" MinHeight="34" Margin="0,10,0,0" />
+                                <TextBlock Grid.Row="3" Grid.Column="2" Text="Theme Key" Style="{StaticResource FieldLabelStyle}" Margin="16,10,0,0" />
+                                <TextBox Grid.Row="3" Grid.Column="3" Text="{Binding SettingsTheme, UpdateSourceTrigger=PropertyChanged}"
+                                         IsEnabled="{Binding CanEditSettings}" MinHeight="34" Margin="0,10,0,0" />
+
+                                <TextBlock Grid.Row="4" Text="Primary Color" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding PrimaryColor, UpdateSourceTrigger=PropertyChanged}"
+                                         IsEnabled="{Binding CanEditSettings}" MinHeight="34" Margin="0,10,0,0" />
+                                <TextBlock Grid.Row="4" Grid.Column="2" Text="Secondary Color" Style="{StaticResource FieldLabelStyle}" Margin="16,10,0,0" />
+                                <TextBox Grid.Row="4" Grid.Column="3" Text="{Binding SecondaryColor, UpdateSourceTrigger=PropertyChanged}"
+                                         IsEnabled="{Binding CanEditSettings}" MinHeight="34" Margin="0,10,0,0" />
+
+                                <TextBlock Grid.Row="5" Text="Accent Color" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding AccentColor, UpdateSourceTrigger=PropertyChanged}"
+                                         IsEnabled="{Binding CanEditSettings}" MinHeight="34" Margin="0,10,0,0" />
+                                <TextBlock Grid.Row="5" Grid.Column="2" Text="Background" Style="{StaticResource FieldLabelStyle}" Margin="16,10,0,0" />
+                                <TextBox Grid.Row="5" Grid.Column="3" Text="{Binding BackgroundColor, UpdateSourceTrigger=PropertyChanged}"
+                                         IsEnabled="{Binding CanEditSettings}" MinHeight="34" Margin="0,10,0,0" />
+
+                                <TextBlock Grid.Row="6" Text="Surface" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding SurfaceColor, UpdateSourceTrigger=PropertyChanged}"
+                                         IsEnabled="{Binding CanEditSettings}" MinHeight="34" Margin="0,10,0,0" />
+                                <TextBlock Grid.Row="6" Grid.Column="2" Text="Text" Style="{StaticResource FieldLabelStyle}" Margin="16,10,0,0" />
+                                <TextBox Grid.Row="6" Grid.Column="3" Text="{Binding TextColor, UpdateSourceTrigger=PropertyChanged}"
+                                         IsEnabled="{Binding CanEditSettings}" MinHeight="34" Margin="0,10,0,0" />
+
+                                <TextBlock Grid.Row="7" Text="Muted Text" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                <TextBox Grid.Row="7" Grid.Column="1" Text="{Binding MutedTextColor, UpdateSourceTrigger=PropertyChanged}"
+                                         IsEnabled="{Binding CanEditSettings}" MinHeight="34" Margin="0,10,0,0" />
+                                <TextBlock Grid.Row="7" Grid.Column="2" Text="Border Radius" Style="{StaticResource FieldLabelStyle}" Margin="16,10,0,0" />
+                                <TextBox Grid.Row="7" Grid.Column="3" Text="{Binding BorderRadius, UpdateSourceTrigger=PropertyChanged}"
+                                         IsEnabled="{Binding CanEditSettings}" MinHeight="34" Margin="0,10,0,0" />
+
+                                <TextBlock Grid.Row="8" Text="Heading Font" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,0" />
+                                <ComboBox Grid.Row="8" Grid.Column="1" ItemsSource="{Binding FontOptions}"
+                                          SelectedItem="{Binding HeadingFont, UpdateSourceTrigger=PropertyChanged}"
+                                          IsEnabled="{Binding CanEditSettings}" MinHeight="34" Margin="0,10,0,0" />
+                                <TextBlock Grid.Row="8" Grid.Column="2" Text="Body Font" Style="{StaticResource FieldLabelStyle}" Margin="16,10,0,0" />
+                                <ComboBox Grid.Row="8" Grid.Column="3" ItemsSource="{Binding FontOptions}"
+                                          SelectedItem="{Binding BodyFont, UpdateSourceTrigger=PropertyChanged}"
+                                          IsEnabled="{Binding CanEditSettings}" MinHeight="34" Margin="0,10,0,0" />
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource PanelStyle}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="170" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="170" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.ColumnSpan="4" Text="Display Options" Style="{StaticResource SectionTitleStyle}" />
+                                <TextBlock Grid.Row="1" Grid.ColumnSpan="4"
+                                           Text="These existing settings still control how projects appear on the generated website."
+                                           Style="{StaticResource DescriptionStyle}" />
+                                <TextBlock Grid.Row="2" Text="Card Style" Style="{StaticResource FieldLabelStyle}" />
+                                <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding CardStyleOptions}"
+                                          SelectedItem="{Binding CardStyle, UpdateSourceTrigger=PropertyChanged}"
+                                          IsEnabled="{Binding CanEditSettings}" MinHeight="34" />
+                                <TextBlock Grid.Row="2" Grid.Column="2" Text="Featured Projects" Style="{StaticResource FieldLabelStyle}" Margin="16,0,0,0" />
+                                <CheckBox Grid.Row="2" Grid.Column="3" IsChecked="{Binding SettingsShowFeaturedProjects, UpdateSourceTrigger=PropertyChanged}"
+                                          IsEnabled="{Binding CanEditSettings}" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+
+                        <StackPanel Orientation="Horizontal"
+                                            HorizontalAlignment="Right" Margin="0,16,0,0">
+                            <Button Content="Save Theme Settings" Command="{Binding SaveSettingsCommand}"
+                                    MinWidth="170" MinHeight="38" FontWeight="Bold" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Publish Guide">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="4,18,4,4">
+                        <Border Style="{StaticResource PanelStyle}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.05*" />
+                                    <ColumnDefinition Width="1.25*" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.ColumnSpan="2">
+                                    <TextBlock Text="README and Publish Guide" Style="{StaticResource SectionTitleStyle}" />
+                                    <TextBlock Text="Prepare the selected website for GitHub Desktop and GitHub Pages. The app does not publish directly to GitHub yet."
+                                               Style="{StaticResource DescriptionStyle}" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,12,0">
+                                    <TextBlock Text="Website Checklist" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                    <ListView ItemsSource="{Binding PublishChecklistItems}" MinHeight="240">
+                                        <ListView.View>
+                                            <GridView>
+                                                <GridViewColumn Header="Status" DisplayMemberBinding="{Binding Status}" Width="80" />
+                                                <GridViewColumn Header="Item" DisplayMemberBinding="{Binding Label}" Width="280" />
+                                            </GridView>
+                                        </ListView.View>
+                                    </ListView>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1" Grid.Column="1" Margin="12,0,0,0">
+                                    <TextBlock Text="Publishing Steps" FontWeight="SemiBold" Margin="0,0,0,6" />
+                                    <TextBlock TextWrapping="Wrap" Foreground="#172033" LineHeight="22"><Run Text="1. Open the selected website folder in GitHub Desktop."/><LineBreak/><Run Text="2. Add it as a local repository or create a new repository."/><LineBreak/><Run Text="3. Commit the website files and publish or push to GitHub."/><LineBreak/><Run Text="4. On GitHub, open repository Settings, then Pages."/><LineBreak/><Run Text="5. Choose the main branch and root folder, then save."/><LineBreak/><Run Text="6. Wait for GitHub Pages to provide the live website URL."/></TextBlock>
+                                    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                                        <Button Content="Open Website Folder" Command="{Binding OpenWebsiteFolderCommand}"
+                                                MinWidth="150" MinHeight="38" />
+                                        <Button Content="Open README" Command="{Binding OpenReadmeCommand}"
+                                                MinWidth="120" MinHeight="38" Margin="10,0,0,0" />
+                                        <Button Content="Update README" Command="{Binding CreateOrUpdateReadmeCommand}"
+                                                MinWidth="140" MinHeight="38" Margin="10,0,0,0" FontWeight="Bold" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="About">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="4,18,4,4">
+                        <Border Style="{StaticResource PanelStyle}">
+                            <StackPanel>
+                                <TextBlock Text="About StudentSiteBuilder" Style="{StaticResource SectionTitleStyle}" />
+                                <TextBlock Text="StudentSiteBuilder helps students create and manage static portfolio websites for GitHub Pages."
+                                           Style="{StaticResource DescriptionStyle}" />
+                                <TextBlock TextWrapping="Wrap" LineHeight="22"><Run Text="What it does: creates a website copy, edits profile data, projects, social links, assets, settings, and README publishing guidance."/><LineBreak/><Run Text="Publishing: use GitHub Desktop to commit and push files. The app does not publish directly to GitHub yet."/><LineBreak/><Run Text="Safety: JSON backups are created before changed profile, project, and settings saves. Editing templates/DefaultPortfolio shows a warning first."/></TextBlock>
+                                <Button Content="Show About Dialog" Command="{Binding ShowAboutCommand}"
+                                        HorizontalAlignment="Left" MinWidth="150" MinHeight="38" Margin="0,18,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

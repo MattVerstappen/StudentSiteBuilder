@@ -1,0 +1,4 @@
+Sample CV placeholder
+
+Replace this file with the student's real CV or resume document.
+After replacing it, update the "cv" value in assets/data/profile.json if the filename changes.

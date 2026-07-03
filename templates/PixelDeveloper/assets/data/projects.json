@@ -1,0 +1,83 @@
+[
+  {
+    "id": "space-shooter",
+    "title": "Terminal Weather",
+    "category": "CLI Tool",
+    "summary": "A command-line weather app with pixel-art ASCII forecasts.",
+    "description": "Terminal Weather fetches live weather data and displays it with retro ASCII art and pixel-style icons. Built in Python with curses for the terminal interface.",
+    "skills": ["Python", "Terminal UI", "APIs", "ASCII Art"],
+    "featured": true,
+    "accentColor": "#33ff33",
+    "image": "assets/images/projects/terminal-weather.jpg",
+    "images": [
+      "assets/images/projects/terminal-weather-1.jpg"
+    ],
+    "links": [
+      {
+        "label": "GitHub Repo",
+        "url": "https://github.com/max-pixel/terminal-weather"
+      }
+    ]
+  },
+  {
+    "id": "pixel-editor",
+    "title": "Pixel Editor",
+    "category": "Creative Tool",
+    "summary": "A browser-based pixel art editor with layers and export features.",
+    "description": "Pixel Editor is a lightweight canvas-based tool for creating pixel art. It supports layers, color palettes, undo/redo, and export to PNG. Built with vanilla JS and Canvas API.",
+    "skills": ["JavaScript", "Canvas API", "UI Design", "Pixel Art"],
+    "featured": true,
+    "accentColor": "#ffcc00",
+    "image": "assets/images/projects/pixel-editor.jpg",
+    "images": [
+      "assets/images/projects/pixel-editor-1.jpg",
+      "assets/images/projects/pixel-editor-2.jpg"
+    ],
+    "links": [
+      {
+        "label": "Live Editor",
+        "url": "https://max-pixel.dev/editor"
+      },
+      {
+        "label": "Source Code",
+        "url": "https://github.com/max-pixel/pixel-editor"
+      }
+    ]
+  },
+  {
+    "id": "rpg-dice",
+    "title": "RPG Dice Roller",
+    "category": "Game Tool",
+    "summary": "A dice rolling simulator with 3D-style pixel dice and sound effects.",
+    "description": "RPG Dice Roller lets tabletop gamers roll virtual dice with satisfying pixel animations. Supports d4, d6, d8, d10, d12, d20 and custom dice expressions.",
+    "skills": ["JavaScript", "CSS Animations", "Sound Design", "UI/UX"],
+    "featured": true,
+    "accentColor": "#ff6b6b",
+    "image": "assets/images/projects/rpg-dice.jpg",
+    "images": [],
+    "links": [
+      {
+        "label": "Try It",
+        "url": "https://max-pixel.dev/dice"
+      }
+    ]
+  },
+  {
+    "id": "retro-blog",
+    "title": "Retro Blog Engine",
+    "category": "Web Dev",
+    "summary": "A static blog generator with a terminal-inspired reading interface.",
+    "description": "Retro Blog Engine converts markdown files into a browsable blog with a command-line aesthetic. Readers can navigate posts with keyboard shortcuts and view content in a monospace layout.",
+    "skills": ["JavaScript", "Markdown", "Static Site", "Terminal UX"],
+    "featured": false,
+    "accentColor": "#8395a7",
+    "image": "assets/images/projects/retro-blog.jpg",
+    "images": [],
+    "links": [
+      {
+        "label": "Blog Demo",
+        "url": "https://max-pixel.dev/blog"
+      }
+    ]
+  }
+]

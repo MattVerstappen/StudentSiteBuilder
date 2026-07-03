@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portfolio</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="pixel-container">
+    <header class="site-header">
+      <div class="header-left">
+        <span class="status-led active"></span>
+        <a class="logo" href="index.html" data-profile="name">~/student</a>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">[home]</a>
+        <a href="about.html">[about]</a>
+        <a href="projects.html">[projects]</a>
+        <a href="contact.html">[contact]</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <div class="hero-avatar" data-profile-initials></div>
+          <div class="hero-text">
+            <p class="eyebrow">$ whoami</p>
+            <h1 data-profile="name">Max Pixel</h1>
+            <p class="role-line" data-profile="role">Developer / Pixel Artist</p>
+            <p class="headline" data-profile="headline">Building software with style, one pixel at a time.</p>
+            <div class="hero-meta">
+              <span class="location" data-profile="location">📍 Brooklyn, NY</span>
+              <span class="status-badge">🟢 active</span>
+            </div>
+            <div class="button-row">
+              <a class="button primary" href="projects.html">$ view projects</a>
+              <a class="button secondary" href="contact.html">$ contact</a>
+              <a class="button outline" data-profile-cv href="assets/docs/sample-cv.txt">$ download cv</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section summary-section">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">~ /about</span>
+            <span class="panel-status">[status: online]</span>
+          </div>
+          <div class="panel-body two-column">
+            <div>
+              <p class="eyebrow">bio</p>
+              <h2>About Me</h2>
+            </div>
+            <div>
+              <p data-profile="bio">I'm Max, a developer who loves blending classic computing aesthetics with modern web tech. I build tools, games, and interfaces that feel like they belong in a 1980s terminal — but work beautifully today.</p>
+              <a class="text-link" href="about.html">read more →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section skills-preview">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">~ /skills</span>
+            <span class="panel-status">[loaded: 8]</span>
+          </div>
+          <div class="panel-body">
+            <ul class="tag-list" id="skillsPreview"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section featured">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">~ /featured</span>
+            <span class="panel-status">[projects]</span>
+          </div>
+          <div class="panel-body">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">featured work</p>
+                <h2>Selected Projects</h2>
+              </div>
+              <a class="text-link" href="projects.html">view all →</a>
+            </div>
+            <div class="project-grid" id="featuredProjects"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact-band">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">~ /connect</span>
+            <span class="panel-status">[open]</span>
+          </div>
+          <div class="panel-body contact-band-inner">
+            <div>
+              <p class="eyebrow">contact</p>
+              <h2>Let's connect</h2>
+              <p>Open to collaborations, ideas, and conversations.</p>
+            </div>
+            <div id="contactLinks" class="link-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-line">
+        <span>© <span id="currentYear"></span> <span data-profile="name">Student Portfolio</span></span>
+        <span>|</span>
+        <span>v1.0</span>
+        <span>|</span>
+        <span>pixel-perfect</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/projects.js"></script>
+</body>
+</html>

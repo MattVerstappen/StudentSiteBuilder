@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portfolio</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html" data-profile="name">Student Portfolio</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow" data-profile="role">Student Creator</p>
+        <h1 data-profile="headline">Building thoughtful digital projects.</h1>
+        <p data-profile="shortBio">A clean student portfolio for games, art, software, and design work.</p>
+        <div class="button-row">
+          <a class="button primary" href="projects.html">View Projects</a>
+          <a class="button secondary" href="contact.html">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section two-column">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2>Meet the student behind the work</h2>
+      </div>
+      <p data-profile="bio">This portfolio introduces the student, their interests, and the projects they are proud to share.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Featured Work</p>
+          <h2>Selected Projects</h2>
+        </div>
+        <a class="text-link" href="projects.html">See all projects</a>
+      </div>
+      <div class="project-grid" id="featuredProjects"></div>
+    </section>
+
+    <section class="section contact-band">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Open to collaboration and feedback</h2>
+      </div>
+      <div id="contactLinks" class="link-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="currentYear"></span> <span data-profile="name">Student Portfolio</span></p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/projects.js"></script>
+</body>
+</html>

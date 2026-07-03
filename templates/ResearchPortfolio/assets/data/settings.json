@@ -1,0 +1,18 @@
+{
+  "themeName": "ResearchPortfolio",
+  "showFeaturedProjects": true,
+  "showProjectCategories": true,
+  "showProjectSkills": true,
+  "theme": "research-portfolio",
+  "primaryColor": "#1a3a5c",
+  "secondaryColor": "#2d6a8f",
+  "accentColor": "#8b5e3c",
+  "backgroundColor": "#f8f6f0",
+  "surfaceColor": "#ffffff",
+  "textColor": "#2d2d2d",
+  "mutedTextColor": "#6b6b6b",
+  "headingFont": "Georgia",
+  "bodyFont": "Georgia",
+  "borderRadius": "4px",
+  "cardStyle": "soft"
+}

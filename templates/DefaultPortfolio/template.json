@@ -1,0 +1,11 @@
+﻿{
+  "id": "default-portfolio",
+  "name": "Default Portfolio",
+  "description": "A flexible student portfolio for games, art, software, design, and general project work.",
+  "category": "General Student",
+  "previewImage": "assets/images/general/template-preview.png",
+  "version": "1.0",
+  "supportsCustomTheme": true,
+  "supportsProjectGallery": true
+}
+

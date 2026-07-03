@@ -1,0 +1,18 @@
+{
+  "themeName": "GameDevShowcase",
+  "showFeaturedProjects": true,
+  "showProjectCategories": true,
+  "showProjectSkills": true,
+  "theme": "game-dev-showcase",
+  "primaryColor": "#00f5ff",
+  "secondaryColor": "#ff2d95",
+  "accentColor": "#f5e56b",
+  "backgroundColor": "#0a0a12",
+  "surfaceColor": "#15151f",
+  "textColor": "#e8e8f0",
+  "mutedTextColor": "#8888aa",
+  "headingFont": "Segoe UI",
+  "bodyFont": "Segoe UI",
+  "borderRadius": "12px",
+  "cardStyle": "glass"
+}

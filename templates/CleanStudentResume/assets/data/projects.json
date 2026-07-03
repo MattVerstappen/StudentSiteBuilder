@@ -1,0 +1,83 @@
+[
+  {
+    "id": "space-shooter",
+    "title": "TaskFlow",
+    "category": "Full Stack",
+    "summary": "A collaborative task management web app built with React and Firebase.",
+    "description": "TaskFlow is a full-stack project I built to help student teams coordinate projects. Users can create workspaces, assign tasks, set deadlines, and track progress. The app features real-time updates, user authentication, and a clean dashboard interface.",
+    "skills": ["React", "Firebase", "CSS", "UI Design"],
+    "featured": true,
+    "accentColor": "#2b6cb0",
+    "image": "assets/images/projects/taskflow.jpg",
+    "images": [
+      "assets/images/projects/taskflow-1.jpg",
+      "assets/images/projects/taskflow-2.jpg"
+    ],
+    "links": [
+      {
+        "label": "Live Demo",
+        "url": "https://taskflow-demo.vercel.app"
+      },
+      {
+        "label": "Source Code",
+        "url": "https://github.com/sarah-kim/taskflow"
+      }
+    ]
+  },
+  {
+    "id": "wellness-journal",
+    "title": "Wellness Journal",
+    "category": "Mobile Design",
+    "summary": "A mental wellness app concept with daily prompts, mood tracking, and reflection tools.",
+    "description": "I designed and prototyped a wellness journal app as part of a UX design course. The project involved user research, sketching, wireframing, and creating a high-fidelity interactive prototype in Figma. I focused on creating a calm, supportive interface that encourages daily reflection.",
+    "skills": ["UX Research", "Wireframing", "Figma", "Prototyping"],
+    "featured": true,
+    "accentColor": "#48bb78",
+    "image": "assets/images/projects/wellness-journal.jpg",
+    "images": [
+      "assets/images/projects/wellness-journal-1.jpg"
+    ],
+    "links": [
+      {
+        "label": "Case Study",
+        "url": "https://example.com/wellness-journal"
+      }
+    ]
+  },
+  {
+    "id": "data-visualizer",
+    "title": "Data Visualizer",
+    "category": "Data Science",
+    "summary": "A Python tool that transforms CSV data into interactive charts and dashboards.",
+    "description": "Data Visualizer is a command-line tool I developed for a data science course. It uses Pandas and Matplotlib to generate customizable visualizations from user-uploaded datasets. The project taught me data cleaning, chart design, and building user-friendly CLI interfaces.",
+    "skills": ["Python", "Pandas", "Matplotlib", "Data Analysis"],
+    "featured": true,
+    "accentColor": "#805ad5",
+    "image": "assets/images/projects/data-visualizer.jpg",
+    "images": [],
+    "links": [
+      {
+        "label": "View on GitHub",
+        "url": "https://github.com/sarah-kim/data-visualizer"
+      }
+    ]
+  },
+  {
+    "id": "portfolio-site",
+    "title": "Portfolio Site",
+    "category": "Web Development",
+    "summary": "Personal portfolio website built with HTML, CSS, and JavaScript.",
+    "description": "This portfolio site was designed and built from scratch to showcase my work and skills. It's a responsive static site that demonstrates my understanding of layout, accessibility, and clean code.",
+    "skills": ["HTML", "CSS", "JavaScript", "Responsive Design"],
+    "featured": false,
+    "accentColor": "#e53e3e",
+    "image": "assets/images/projects/portfolio-site.jpg",
+    "images": [],
+    "links": [
+      {
+        "label": "Visit Site",
+        "url": "https://sarahkim.dev"
+      }
+    ]
+  }
+]

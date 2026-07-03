@@ -1,0 +1,10 @@
+﻿{
+  "id": "clean-student-resume",
+  "name": "CleanStudentResume",
+  "description": "A professional resume-style student portfolio for job applications, internships, and graduate opportunities.",
+  "category": "Resume Portfolio",
+  "previewImage": "assets/images/general/template-preview.png",
+  "version": "1.0",
+  "supportsCustomTheme": true,
+  "supportsProjectGallery": true
+}

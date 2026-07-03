@@ -1,0 +1,10 @@
+﻿{
+  "id": "game-dev-showcase",
+  "name": "GameDevShowcase",
+  "description": "A bold dark game developer portfolio with a cinematic hero, neon accents, and an indie game landing page feel.",
+  "category": "Developer Portfolio",
+  "previewImage": "assets/images/general/template-preview.png",
+  "version": "1.0",
+  "supportsCustomTheme": true,
+  "supportsProjectGallery": true
+}

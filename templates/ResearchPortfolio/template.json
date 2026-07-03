@@ -1,0 +1,10 @@
+﻿{
+  "id": "research-portfolio",
+  "name": "ResearchPortfolio",
+  "description": "An academic and research-focused portfolio for dissertations, case studies, experiments, and technical reports.",
+  "category": "Academic Portfolio",
+  "previewImage": "assets/images/general/template-preview.png",
+  "version": "1.0",
+  "supportsCustomTheme": true,
+  "supportsProjectGallery": true
+}

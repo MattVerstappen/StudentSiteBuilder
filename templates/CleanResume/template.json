@@ -1,0 +1,11 @@
+﻿{
+  "id": "clean-resume",
+  "name": "Clean Resume",
+  "description": "A clean, professional portfolio starter for resume-style student websites.",
+  "category": "Resume Portfolio",
+  "previewImage": "assets/images/general/template-preview.png",
+  "version": "1.0",
+  "supportsCustomTheme": true,
+  "supportsProjectGallery": true
+}
+

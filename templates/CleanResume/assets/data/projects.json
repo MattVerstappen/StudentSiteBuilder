@@ -1,0 +1,60 @@
+[
+  {
+    "id": "space-shooter",
+    "title": "Space Shooter",
+    "category": "Game Development",
+    "summary": "A small arcade game prototype with enemy waves, scoring, and keyboard controls.",
+    "description": "Space Shooter is a beginner-friendly game project focused on fast feedback, readable code, and simple game loops. The project helped me practise player movement, collision checks, scoring, and level pacing.",
+    "skills": ["Game Loops", "Collision", "JavaScript", "Level Design"],
+    "featured": true,
+    "accentColor": "#3157d5",
+    "image": "",
+    "images": [],
+    "links": [
+      {
+        "label": "Play Demo",
+        "url": "https://example.com/space-shooter"
+      },
+      {
+        "label": "Source Code",
+        "url": "https://github.com/example-student/space-shooter"
+      }
+    ]
+  },
+  {
+    "id": "character-concepts",
+    "title": "Character Concept Sheet",
+    "category": "Game Art",
+    "summary": "A set of character sketches exploring silhouettes, color palettes, and personality.",
+    "description": "This art project explores a hero character for a cozy adventure game. I created thumbnail sketches, refined the strongest silhouette, and built a small color system for different moods.",
+    "skills": ["Character Design", "Color", "Silhouette", "Digital Art"],
+    "featured": true,
+    "accentColor": "#c95f3d",
+    "image": "",
+    "images": [],
+    "links": [
+      {
+        "label": "View Gallery",
+        "url": "https://example.com/character-concepts"
+      }
+    ]
+  },
+  {
+    "id": "study-planner",
+    "title": "Study Planner",
+    "category": "Software Development",
+    "summary": "A simple productivity app concept for tracking tasks, deadlines, and study goals.",
+    "description": "Study Planner is a software development project designed to make student planning less stressful. It focuses on clear task lists, priority labels, and a clean interface that can grow over time.",
+    "skills": ["HTML", "CSS", "JavaScript", "Data Design"],
+    "featured": true,
+    "accentColor": "#1f8a70",
+    "image": "",
+    "images": [],
+    "links": [
+      {
+        "label": "Project Notes",
+        "url": "https://example.com/study-planner"
+      }
+    ]
+  }
+]

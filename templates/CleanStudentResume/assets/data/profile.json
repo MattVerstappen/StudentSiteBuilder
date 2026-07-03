@@ -1,0 +1,26 @@
+{
+  "name": "Sarah Kim",
+  "role": "Computer Science Student",
+  "headline": "Computer Science student passionate about software engineering, UX design, and building tools that help people.",
+  "shortBio": "Third-year CS student with internship experience in full-stack development and a strong interest in human-centered design.",
+  "bio": "I'm Sarah, a third-year Computer Science student at the University of Technology. I'm interested in software engineering, user experience design, and using technology to solve real-world problems. I've interned at two tech companies and have built several side projects that combine my technical skills with design thinking.",
+  "email": "sarah.kim@example.com",
+  "location": "San Francisco, CA",
+  "image": "assets/images/profile/sarah.jpg",
+  "cv": "assets/docs/sarah-kim-cv.pdf",
+  "skills": ["JavaScript", "React", "Python", "UI/UX Design", "Data Analysis", "Git", "Agile Methodologies", "Java"],
+  "socialLinks": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/sarah-kim-dev"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/sarah-kim"
+    },
+    {
+      "label": "Portfolio",
+      "url": "https://sarahkim.dev"
+    }
+  ]
+}

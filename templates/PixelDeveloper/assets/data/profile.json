@@ -1,0 +1,22 @@
+{
+  "name": "Max Pixel",
+  "role": "Developer / Pixel Artist",
+  "headline": "Building software with style, one pixel at a time.",
+  "shortBio": "Indie developer crafting clean code and retro-inspired experiences.",
+  "bio": "I'm Max, a developer who loves blending classic computing aesthetics with modern web tech. I build tools, games, and interfaces that feel like they belong in a 1980s terminal — but work beautifully today. I'm a student of computer science and a fan of all things pixel.",
+  "email": "max.pixel@example.com",
+  "location": "Brooklyn, NY",
+  "image": "assets/images/profile/max.jpg",
+  "cv": "assets/docs/max-pixel-cv.pdf",
+  "skills": ["JavaScript", "Python", "Pixel Art", "Terminal UX", "Game Dev", "Retro Computing"],
+  "socialLinks": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/max-pixel"
+    },
+    {
+      "label": "itch.io",
+      "url": "https://itch.io/max-pixel"
+    }
+  ]
+}

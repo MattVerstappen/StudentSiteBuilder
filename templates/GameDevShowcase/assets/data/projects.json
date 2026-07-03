@@ -1,0 +1,74 @@
+[
+  {
+    "id": "space-shooter",
+    "title": "Neon Racer",
+    "category": "Game Development",
+    "summary": "A high-speed arcade racer with neon visuals and synthwave soundtrack.",
+    "description": "Neon Racer is a fast-paced endless runner built in Unity. Players dodge traffic, collect power-ups, and compete for high scores. The game features dynamic lighting, particle effects, and a custom audio system.",
+    "skills": ["Unity", "C#", "3D Modeling", "Audio Design"],
+    "featured": true,
+    "accentColor": "#00f5ff",
+    "image": "assets/images/projects/neon-racer.jpg",
+    "images": [
+      "assets/images/projects/neon-racer-1.jpg",
+      "assets/images/projects/neon-racer-2.jpg"
+    ],
+    "links": [
+      {
+        "label": "Play Now",
+        "url": "https://example.com/neon-racer"
+      }
+    ]
+  },
+  {
+    "id": "dungeon-crawler",
+    "title": "Dungeon Crawler",
+    "category": "Game Design",
+    "summary": "A roguelike dungeon crawler with turn-based combat and procedural generation.",
+    "description": "Dungeon Crawler is a turn-based RPG that combines classic roguelike mechanics with modern UI. Each dungeon is procedurally generated, and players must manage resources, fight monsters, and uncover lore.",
+    "skills": ["Game Design", "Procedural Generation", "UI/UX", "C#"],
+    "featured": true,
+    "accentColor": "#ff2d95",
+    "image": "assets/images/projects/dungeon-crawler.jpg",
+    "images": [
+      "assets/images/projects/dungeon-crawler-1.jpg"
+    ],
+    "links": [
+      {
+        "label": "Devlog",
+        "url": "https://example.com/dungeon-crawler"
+      }
+    ]
+  },
+  {
+    "id": "pixel-quest",
+    "title": "Pixel Quest",
+    "category": "Pixel Art & Game",
+    "summary": "A 2D platformer with hand-drawn pixel art and tight controls.",
+    "description": "Pixel Quest is a love letter to classic 2D platformers. I created all the pixel art and animations, designed the levels, and programmed the physics. The game features a retro aesthetic with modern polish.",
+    "skills": ["Pixel Art", "Animation", "Level Design", "C#"],
+    "featured": true,
+    "accentColor": "#f5e56b",
+    "image": "assets/images/projects/pixel-quest.jpg",
+    "images": [],
+    "links": [
+      {
+        "label": "Art Gallery",
+        "url": "https://example.com/pixel-quest"
+      }
+    ]
+  },
+  {
+    "id": "vr-escape",
+    "title": "VR Escape Room",
+    "category": "VR Development",
+    "summary": "A virtual reality escape room experience with immersive puzzles.",
+    "description": "VR Escape Room is a room-scale VR game built for Oculus Quest. Players solve puzzles in a mysterious laboratory, using hand-tracking and spatial audio to enhance immersion.",
+    "skills": ["Unity", "C#", "VR", "3D Modeling"],
+    "featured": false,
+    "accentColor": "#00f5ff",
+    "image": "assets/images/projects/vr-escape.jpg",
+    "images": [],
+    "links": []
+  }
+]

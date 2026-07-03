@@ -1,0 +1,26 @@
+{
+  "name": "Alex Chen",
+  "role": "Game Developer & Designer",
+  "headline": "Building immersive games that players love.",
+  "shortBio": "Indie game developer with a passion for mechanics, narrative, and pixel art.",
+  "bio": "I'm Alex, a game developer who loves crafting tight gameplay loops and compelling stories. I've worked on everything from 2D platformers to 3D adventure games. I believe in games as art, and I'm always prototyping new ideas.",
+  "email": "alex.chen@example.com",
+  "location": "Toronto, Canada",
+  "image": "assets/images/profile/alex.jpg",
+  "cv": "assets/docs/alex-cv.pdf",
+  "skills": ["Unity", "C#", "Game Design", "Level Design", "Prototyping"],
+  "socialLinks": [
+    {
+      "label": "itch.io",
+      "url": "https://itch.io/alex-chen"
+    },
+    {
+      "label": "Twitter",
+      "url": "https://twitter.com/alexdev"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/alex-chen-dev"
+    }
+  ]
+}

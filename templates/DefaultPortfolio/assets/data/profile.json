@@ -1,0 +1,29 @@
+{
+  "name": "Matthew Derek Rall",
+  "role": "Game Developer",
+  "headline": "I build playful games",
+  "shortBio": "A student portfolio for games, art, software projects, and creative experiments.",
+  "bio": "RADADADADDADADADADA",
+  "email": "matthewderekrall@gmail.com",
+  "location": "24 Buckingham Place",
+  "image": "",
+  "cv": "assets/docs/sample-cv.txt",
+  "skills": [
+    "Game Developer",
+    "Researcher"
+  ],
+  "socialLinks": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/example-student"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/example-student"
+    },
+    {
+      "label": "Art Portfolio",
+      "url": "https://example.com"
+    }
+  ]
+}

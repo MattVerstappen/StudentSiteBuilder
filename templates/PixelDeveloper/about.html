@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Student Portfolio</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="pixel-container">
+    <header class="site-header">
+      <div class="header-left">
+        <span class="status-led active"></span>
+        <a class="logo" href="index.html" data-profile="name">~/student</a>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">[home]</a>
+        <a href="about.html">[about]</a>
+        <a href="projects.html">[projects]</a>
+        <a href="contact.html">[contact]</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <p class="eyebrow">$ whoami</p>
+        <h1>About <span data-profile="name">Max</span></h1>
+        <p data-profile="shortBio">Learn more about the developer behind the pixels.</p>
+      </section>
+
+      <section class="section profile-layout">
+        <div class="panel profile-panel">
+          <div class="panel-header">
+            <span class="panel-title">~ /profile</span>
+            <span class="panel-status">[user]</span>
+          </div>
+          <div class="panel-body profile-card">
+            <div class="avatar" data-profile-initials>MP</div>
+            <h2 data-profile="name">Max Pixel</h2>
+            <p data-profile="role">Developer / Pixel Artist</p>
+            <p class="location" data-profile="location">📍 Brooklyn, NY</p>
+            <div class="profile-actions">
+              <a class="button primary" data-profile-cv href="assets/docs/sample-cv.txt">$ download cv</a>
+              <a class="button secondary" href="contact.html">$ contact</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel bio-panel">
+          <div class="panel-header">
+            <span class="panel-title">~ /bio</span>
+            <span class="panel-status">[details]</span>
+          </div>
+          <div class="panel-body bio-content">
+            <p data-profile="bio">I'm Max, a developer who loves blending classic computing aesthetics with modern web tech. I build tools, games, and interfaces that feel like they belong in a 1980s terminal — but work beautifully today. I'm a student of computer science and a fan of all things pixel.</p>
+
+            <div class="education-item">
+              <h3>▶ School of Code</h3>
+              <p class="meta">B.S. Computer Science, 2023–2027</p>
+              <p>Focus areas: Human-Computer Interaction, Game Dev, Systems Programming</p>
+            </div>
+
+            <div class="skills-section">
+              <h3>▶ Skills</h3>
+              <ul class="tag-list" id="skillsList"></ul>
+            </div>
+
+            <div class="social-section">
+              <h3>▶ Social Links</h3>
+              <div id="socialLinks" class="link-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-line">
+        <span>© <span id="currentYear"></span> <span data-profile="name">Student Portfolio</span></span>
+        <span>|</span>
+        <span>v1.0</span>
+        <span>|</span>
+        <span>pixel-perfect</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+﻿{
+  "id": "game-artist-gallery",
+  "name": "GameArtistGallery",
+  "description": "A visual-first portfolio for game artists, with large gallery-style cards, soft creative spacing, and an art-studio editorial feel.",
+  "category": "Visual Portfolio",
+  "previewImage": "assets/images/general/template-preview.png",
+  "version": "1.0",
+  "supportsCustomTheme": true,
+  "supportsProjectGallery": true
+}

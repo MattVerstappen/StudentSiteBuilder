@@ -1,0 +1,10 @@
+﻿{
+  "id": "pixel-developer",
+  "name": "PixelDeveloper",
+  "description": "A retro developer portfolio inspired by classic computer interfaces, terminal windows, and pixel UI.",
+  "category": "Developer Portfolio",
+  "previewImage": "assets/images/general/template-preview.png",
+  "version": "1.0",
+  "supportsCustomTheme": true,
+  "supportsProjectGallery": true
+}

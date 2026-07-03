@@ -1,0 +1,18 @@
+{
+  "themeName": "PixelDeveloper",
+  "showFeaturedProjects": true,
+  "showProjectCategories": true,
+  "showProjectSkills": true,
+  "theme": "pixel-developer",
+  "primaryColor": "#33ff33",
+  "secondaryColor": "#ffcc00",
+  "accentColor": "#ff6b6b",
+  "backgroundColor": "#1a1a2e",
+  "surfaceColor": "#16213e",
+  "textColor": "#c8d6e5",
+  "mutedTextColor": "#8395a7",
+  "headingFont": "Courier New",
+  "bodyFont": "Courier New",
+  "borderRadius": "0px",
+  "cardStyle": "sharp"
+}

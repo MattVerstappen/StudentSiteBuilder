@@ -1,0 +1,76 @@
+[
+  {
+    "id": "space-shooter",
+    "title": "Lost Kingdom",
+    "category": "Environment Art",
+    "summary": "A series of concept paintings for a ruined fantasy city, exploring mood and atmosphere.",
+    "description": "Lost Kingdom is a personal project that allowed me to experiment with atmospheric lighting and composition. I created a set of environment concepts for a fallen civilization, using a restricted color palette to convey a sense of mystery and decay.",
+    "skills": ["Digital Painting", "Environment Design", "Lighting", "Composition"],
+    "featured": true,
+    "accentColor": "#6d4c41",
+    "image": "assets/images/projects/lost-kingdom.jpg",
+    "images": [
+      "assets/images/projects/lost-kingdom-1.jpg",
+      "assets/images/projects/lost-kingdom-2.jpg",
+      "assets/images/projects/lost-kingdom-3.jpg"
+    ],
+    "links": [
+      {
+        "label": "ArtStation",
+        "url": "https://artstation.com/luna/lost-kingdom"
+      }
+    ]
+  },
+  {
+    "id": "spirit-fox",
+    "title": "Spirit Fox",
+    "category": "Character Design",
+    "summary": "A character concept for a mystical fox spirit, with a focus on silhouette and cultural motifs.",
+    "description": "This character concept was created for a game pitch about a guardian spirit. I explored different silhouettes, developed a backstory, and designed the final look with layered patterns inspired by East Asian folklore.",
+    "skills": ["Character Design", "Silhouette", "Cultural Research", "Digital Art"],
+    "featured": true,
+    "accentColor": "#b37b4a",
+    "image": "assets/images/projects/spirit-fox.jpg",
+    "images": [
+      "assets/images/projects/spirit-fox-1.jpg",
+      "assets/images/projects/spirit-fox-2.jpg"
+    ],
+    "links": [
+      {
+        "label": "View Gallery",
+        "url": "https://example.com/spirit-fox"
+      }
+    ]
+  },
+  {
+    "id": "starlight-cafe",
+    "title": "Starlight Cafe",
+    "category": "Game UI / Concept",
+    "summary": "A cosy cafe scene concept for a narrative game, blending interior design with storytelling.",
+    "description": "Starlight Cafe is a concept for a visual novel's main hub. I designed the interior with a warm colour palette, detailed props, and lighting that suggests a late-night, contemplative atmosphere. The project helped me practice environmental storytelling through props and lighting.",
+    "skills": ["Environment Design", "Colour Theory", "Prop Design", "Narrative Art"],
+    "featured": true,
+    "accentColor": "#a67c52",
+    "image": "assets/images/projects/starlight-cafe.jpg",
+    "images": [],
+    "links": [
+      {
+        "label": "ArtStation",
+        "url": "https://artstation.com/luna/starlight-cafe"
+      }
+    ]
+  },
+  {
+    "id": "monster-hunter",
+    "title": "Monster Hunter",
+    "category": "Creature Design",
+    "summary": "A set of creature concepts for a fantasy RPG, with emphasis on anatomy and texture.",
+    "description": "For this project, I designed three creatures that inhabit different biomes of a fantasy world. I focused on anatomical plausibility, texture studies, and creating silhouettes that immediately convey the creature's role and threat level.",
+    "skills": ["Creature Design", "Anatomy", "Texture Painting", "Worldbuilding"],
+    "featured": false,
+    "accentColor": "#5d4e3a",
+    "image": "assets/images/projects/monster-hunter.jpg",
+    "images": [],
+    "links": []
+  }
+]

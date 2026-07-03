@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portfolio</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html" data-profile="name">Student Portfolio</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-avatar" data-profile-initials></div>
+        <div class="hero-text">
+          <p class="eyebrow" data-profile="role">Student</p>
+          <h1 data-profile="name">Sarah Kim</h1>
+          <p class="headline" data-profile="headline">Computer Science student passionate about software engineering and UX design.</p>
+          <div class="hero-meta">
+            <span class="location" data-profile="location">San Francisco, CA</span>
+          </div>
+          <div class="button-row">
+            <a class="button primary" href="projects.html">View Projects</a>
+            <a class="button secondary" href="contact.html">Get in Touch</a>
+            <a class="button outline" data-profile-cv href="assets/docs/sample-cv.txt">Download CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section summary-section">
+      <div class="two-column">
+        <div>
+          <p class="eyebrow">Summary</p>
+          <h2>About Me</h2>
+        </div>
+        <div>
+          <p data-profile="bio">Third-year CS student with internship experience in full-stack development and a strong interest in human-centered design. I build tools that help people.</p>
+          <a class="text-link" href="about.html">Read full bio →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills-preview">
+      <p class="eyebrow">Skills</p>
+      <h2>Core Competencies</h2>
+      <ul class="tag-list" id="skillsPreview"></ul>
+    </section>
+
+    <section class="section featured">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Featured Work</p>
+          <h2>Selected Projects</h2>
+        </div>
+        <a class="text-link" href="projects.html">View all →</a>
+      </div>
+      <div class="project-grid" id="featuredProjects"></div>
+    </section>
+
+    <section class="section contact-band">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Let's connect</h2>
+        <p>Open to internships, collaborations, and conversations.</p>
+      </div>
+      <div id="contactLinks" class="link-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="currentYear"></span> <span data-profile="name">Student Portfolio</span></p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/projects.js"></script>
+</body>
+</html>

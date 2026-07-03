@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portfolio</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html" data-profile="name">Student Portfolio</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="eyebrow" data-profile="role">Game Developer</p>
+        <h1 data-profile="headline">Level up your experience.</h1>
+        <p data-profile="shortBio">I craft polished, player‑first games that tell stories and challenge minds.</p>
+        <div class="button-row">
+          <a class="button primary" href="projects.html">View My Work</a>
+          <a class="button secondary" href="contact.html">Let's Connect</a>
+        </div>
+      </div>
+      <div class="hero-visual" data-profile-initials></div>
+    </section>
+
+    <section class="section two-column">
+      <div>
+        <p class="eyebrow">About Me</p>
+        <h2>Passionate about game development</h2>
+      </div>
+      <div>
+        <p data-profile="bio">From prototyping to polishing, I bring ideas to life through code, art, and design. I'm always learning and pushing boundaries.</p>
+        <a class="text-link" href="about.html">Read full story →</a>
+      </div>
+    </section>
+
+    <section class="section featured">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Featured</p>
+          <h2>Showcase Projects</h2>
+        </div>
+        <a class="text-link" href="projects.html">All Projects →</a>
+      </div>
+      <div class="project-grid" id="featuredProjects"></div>
+    </section>
+
+    <section class="section contact-band">
+      <div>
+        <p class="eyebrow">Collaborate</p>
+        <h2>Let's build something awesome</h2>
+        <p>Open for freelance, jam, or full‑time opportunities.</p>
+      </div>
+      <div id="contactLinks" class="link-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="currentYear"></span> <span data-profile="name">Student Portfolio</span></p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/projects.js"></script>
+</body>
+</html>

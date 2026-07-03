@@ -1,0 +1,18 @@
+{
+  "themeName": "GameArtistGallery",
+  "showFeaturedProjects": true,
+  "showProjectCategories": true,
+  "showProjectSkills": true,
+  "theme": "game-artist-gallery",
+  "primaryColor": "#c44536",
+  "secondaryColor": "#2d3e50",
+  "accentColor": "#e8b34b",
+  "backgroundColor": "#f8f4ef",
+  "surfaceColor": "#ffffff",
+  "textColor": "#1e2b37",
+  "mutedTextColor": "#7a8a9a",
+  "headingFont": "Georgia",
+  "bodyFont": "Arial",
+  "borderRadius": "24px",
+  "cardStyle": "soft"
+}
