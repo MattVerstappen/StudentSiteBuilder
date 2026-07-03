@@ -1,0 +1,18 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Light app theme (default). Colours for the app's own UI, not the generated website. -->
+    <SolidColorBrush x:Key="AppBackground" Color="#F5F5F5" />
+    <SolidColorBrush x:Key="AppSurface" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="AppBorder" Color="#DDDDDD" />
+    <SolidColorBrush x:Key="AppPrimary" Color="#2E7D9C" />
+    <SolidColorBrush x:Key="AppAccent" Color="#1A5276" />
+    <SolidColorBrush x:Key="AppText" Color="#1C1C1C" />
+    <SolidColorBrush x:Key="AppMuted" Color="#666666" />
+    <SolidColorBrush x:Key="AppTabBackground" Color="#EBEBEB" />
+    <SolidColorBrush x:Key="AppTabSelected" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="AppButtonBackground" Color="#2E7D9C" />
+    <SolidColorBrush x:Key="AppButtonText" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="AppInputBackground" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="AppInputBorder" Color="#BBBBBB" />
+    <SolidColorBrush x:Key="AppStatusBar" Color="#E0E0E0" />
+</ResourceDictionary>

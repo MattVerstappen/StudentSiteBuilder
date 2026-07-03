@@ -124,6 +124,7 @@ public class MainViewModel : INotifyPropertyChanged
     private bool _isPreviewServerRunning;
     private string _previewServerUrl = "";
     private int _selectedTabIndex;
+    private AppTheme _currentAppTheme = AppTheme.Light;
 
     // Tab order in MainWindow.xaml. Used to switch tabs after a website is created.
     private const int ProfileTabIndex = 4;
@@ -169,6 +170,12 @@ public class MainViewModel : INotifyPropertyChanged
         QuickStartChooseCvCommand = new RelayCommand(QuickStartChooseCv);
         QuickStartCreateWebsiteCommand = new RelayCommand(async () => await QuickStartCreateWebsiteAsync());
         OpenLogFolderCommand = new RelayCommand(OpenLogFolder);
+        SwitchAppThemeCommand = new RelayCommand<string>(SwitchAppTheme);
+
+        // Apply the saved app theme (defaults to Light). App.xaml merges Light at startup, so this
+        // swaps to the user's saved choice if it differs.
+        _currentAppTheme = AppSettingsService.LoadAppTheme();
+        ThemeManager.Apply(_currentAppTheme);
 
         // Independent view over the templates so the Template Browser can be filtered without
         // affecting the Quick Start and Create / Open Website dropdowns, which bind to the full list.
@@ -219,6 +226,7 @@ public class MainViewModel : INotifyPropertyChanged
     public RelayCommand QuickStartChooseCvCommand { get; }
     public RelayCommand QuickStartCreateWebsiteCommand { get; }
     public RelayCommand OpenLogFolderCommand { get; }
+    public RelayCommand<string> SwitchAppThemeCommand { get; }
     public ObservableCollection<ProjectItem> Projects { get; } = [];
     public ObservableCollection<PublishChecklistItem> PublishChecklistItems { get; } = [];
     public ObservableCollection<string> ProjectGalleryImages { get; } = [];
@@ -1699,6 +1707,35 @@ public class MainViewModel : INotifyPropertyChanged
 
     /// <summary>Absolute path to the log file, shown on the About tab.</summary>
     public string LogFilePathDisplay => $"Log file: {Logger.LogFilePath}";
+
+    /// <summary>The currently applied app theme.</summary>
+    public AppTheme CurrentAppTheme
+    {
+        get => _currentAppTheme;
+        private set
+        {
+            if (SetField(ref _currentAppTheme, value))
+            {
+                OnPropertyChanged(nameof(CurrentAppThemeDisplay));
+            }
+        }
+    }
+
+    /// <summary>Human-readable label of the current app theme, shown on the About tab.</summary>
+    public string CurrentAppThemeDisplay => $"Current app theme: {CurrentAppTheme}";
+
+    private void SwitchAppTheme(string? themeName)
+    {
+        if (!Enum.TryParse(themeName, ignoreCase: true, out AppTheme theme))
+        {
+            return;
+        }
+
+        ThemeManager.Apply(theme);
+        AppSettingsService.SaveAppTheme(theme);
+        CurrentAppTheme = theme;
+        StatusMessage = $"App theme changed to {theme}.";
+    }
 
     private void OpenLogFolder()
     {
