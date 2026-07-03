@@ -6,47 +6,46 @@ public class ValidationService
 {
     private static readonly (string Label, string RelativePath, bool IsDirectory)[] PublishChecklist =
     [
-        ("index.html exists", "index.html", false),
-        ("assets/css/style.css exists", Path.Combine("assets", "css", "style.css"), false),
-        ("assets/data/profile.json exists", Path.Combine("assets", "data", "profile.json"), false),
-        ("assets/data/projects.json exists", Path.Combine("assets", "data", "projects.json"), false),
-        ("assets/images/profile/ exists", Path.Combine("assets", "images", "profile"), true),
-        ("assets/images/projects/ exists", Path.Combine("assets", "images", "projects"), true),
-        ("assets/docs/ exists", Path.Combine("assets", "docs"), true),
-        ("README.md exists", "README.md", false)
+        ("index.html exists", AppConstants.IndexHtml, false),
+        ("assets/css/style.css exists", AppConstants.StyleCss, false),
+        ("assets/data/profile.json exists", AppConstants.ProfileJson, false),
+        ("assets/data/projects.json exists", AppConstants.ProjectsJson, false),
+        ("assets/images/profile/ exists", AppConstants.ProfileImagesFolder, true),
+        ("assets/images/projects/ exists", AppConstants.ProjectImagesFolder, true),
+        ("assets/docs/ exists", AppConstants.DocsFolder, true),
+        ("README.md exists", AppConstants.ReadmeFileName, false)
     ];
 
-    private static readonly string[] RequiredFiles =
-    [
-        "index.html",
-        Path.Combine("assets", "data", "profile.json"),
-        Path.Combine("assets", "data", "projects.json"),
-        Path.Combine("assets", "css", "style.css")
-    ];
+    private readonly WebsiteFolderValidator _folderValidator = new();
 
+    /// <summary>Returns true when the folder contains all files required by a website.</summary>
     public bool IsValidWebsiteFolder(string folderPath)
     {
-        if (string.IsNullOrWhiteSpace(folderPath) || !Directory.Exists(folderPath))
-        {
-            return false;
-        }
-
-        return RequiredFiles.All(relativePath => File.Exists(Path.Combine(folderPath, relativePath)));
+        return _folderValidator.Validate(folderPath).IsValid;
     }
 
+    /// <summary>Full validation result, including whether the folder is a reusable template.</summary>
+    public ValidationResult ValidateWebsiteFolder(string folderPath, string? templatesRoot = null)
+    {
+        return _folderValidator.Validate(folderPath, templatesRoot);
+    }
+
+    /// <summary>Absolute path to the folder's profile.json.</summary>
     public string GetProfilePath(string folderPath)
     {
-        return Path.Combine(folderPath, "assets", "data", "profile.json");
+        return AppConstants.ProfilePath(folderPath);
     }
 
+    /// <summary>Absolute path to the folder's projects.json.</summary>
     public string GetProjectsPath(string folderPath)
     {
-        return Path.Combine(folderPath, "assets", "data", "projects.json");
+        return AppConstants.ProjectsPath(folderPath);
     }
 
+    /// <summary>Absolute path to the folder's settings.json.</summary>
     public string GetSettingsPath(string folderPath)
     {
-        return Path.Combine(folderPath, "assets", "data", "settings.json");
+        return AppConstants.SettingsPath(folderPath);
     }
 
     public bool SupportsCurrentThemeBuilder(string folderPath)
@@ -56,8 +55,8 @@ public class ValidationService
             return false;
         }
 
-        string mainJsPath = Path.Combine(folderPath, "assets", "js", "main.js");
-        string stylePath = Path.Combine(folderPath, "assets", "css", "style.css");
+        string mainJsPath = Path.Combine(folderPath, AppConstants.MainJs);
+        string stylePath = Path.Combine(folderPath, AppConstants.StyleCss);
         if (!File.Exists(mainJsPath) || !File.Exists(stylePath))
         {
             return false;

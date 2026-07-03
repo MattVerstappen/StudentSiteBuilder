@@ -139,7 +139,7 @@ public class PreviewServerService
     private static string GetRelativeRequestPath(string? requestPath)
     {
         string path = string.IsNullOrWhiteSpace(requestPath) || requestPath == "/"
-            ? "index.html"
+            ? AppConstants.IndexHtml
             : WebUtility.UrlDecode(requestPath.TrimStart('/')).Replace('/', Path.DirectorySeparatorChar);
 
         return path;

@@ -1473,7 +1473,7 @@ public class MainViewModel : INotifyPropertyChanged
                 return;
             }
 
-            string indexPath = Path.Combine(SelectedFolder, "index.html");
+            string indexPath = Path.Combine(SelectedFolder, AppConstants.IndexHtml);
             if (!File.Exists(indexPath))
             {
                 StatusMessage = "index.html was not found. Choose a valid website folder first.";
@@ -2375,7 +2375,7 @@ public class MainViewModel : INotifyPropertyChanged
     private static string GetProjectGalleryImageRelativePath(string projectId, int index, string sourceFile)
     {
         string extension = Path.GetExtension(sourceFile).ToLowerInvariant();
-        return Path.Combine("assets", "images", "projects", $"{projectId}-gallery-{index:00}{extension}").Replace('\\', '/');
+        return Path.Combine(AppConstants.ProjectImagesFolder, $"{projectId}-gallery-{index:00}{extension}").Replace('\\', '/');
     }
 
     private static int GetNextGalleryImageIndex(IEnumerable<string> existingImages)

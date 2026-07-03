@@ -9,7 +9,7 @@ public class ReadmeService
 
     public string GetReadmePath(string websiteFolder)
     {
-        return Path.Combine(websiteFolder, "README.md");
+        return Path.Combine(websiteFolder, AppConstants.ReadmeFileName);
     }
 
     public async Task CreateOrUpdateReadmeAsync(string websiteFolder)

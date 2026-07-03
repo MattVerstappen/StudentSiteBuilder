@@ -1,28 +1,25 @@
-using System.IO;
-using System.Text.Json;
 using StudentSiteBuilder.App.Models;
 
 namespace StudentSiteBuilder.App.Services;
 
+/// <summary>Loads and saves site theme settings through the central <see cref="JsonHelper"/>.</summary>
 public class SettingsDataService
 {
-    private readonly JsonBackupService _backupService = new();
-    private readonly JsonSerializerOptions _jsonOptions = new()
-    {
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-        WriteIndented = true
-    };
-
+    /// <summary>
+    /// Loads settings from disk. A missing or unreadable file yields default settings rather than
+    /// throwing.
+    /// </summary>
     public async Task<SiteSettings> LoadSettingsAsync(string settingsPath)
     {
-        await using FileStream stream = File.OpenRead(settingsPath);
-        SiteSettings? settings = await JsonSerializer.DeserializeAsync<SiteSettings>(stream, _jsonOptions);
-        return settings ?? new SiteSettings();
+        return await JsonHelper.ReadJsonAsync<SiteSettings>(settingsPath) ?? new SiteSettings();
     }
 
+    /// <summary>
+    /// Saves settings, creating a timestamped backup first. Returns <c>true</c> when a change was
+    /// written and <c>false</c> when the file was already up to date.
+    /// </summary>
     public async Task<bool> SaveSettingsAsync(string settingsPath, SiteSettings settings)
     {
-        string json = JsonSerializer.Serialize(settings, _jsonOptions);
-        return await _backupService.SaveJsonWithBackupAsync(settingsPath, json);
+        return await JsonHelper.SaveWithBackupAsync(settingsPath, settings);
     }
 }
