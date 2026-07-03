@@ -3,6 +3,7 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
 using System.Runtime.CompilerServices;
+using System.Windows.Data;
 using System.Windows.Forms;
 using StudentSiteBuilder.App.Models;
 using StudentSiteBuilder.App.Services;
@@ -76,6 +77,7 @@ public class MainViewModel : INotifyPropertyChanged
     private string _selectedFolder = "";
     private string _newWebsiteFolder = "";
     private string _statusMessage = "Choose a website folder to begin.";
+    private StatusSeverity _statusSeverity = StatusSeverity.Info;
     private bool _isWebsiteValid;
     private string _name = "";
     private string _role = "";
@@ -119,6 +121,12 @@ public class MainViewModel : INotifyPropertyChanged
     private string _borderRadius = "";
     private string _cardStyle = "";
     private bool _isCopyingSettingsToFields;
+    private bool _isPreviewServerRunning;
+    private string _previewServerUrl = "";
+    private int _selectedTabIndex;
+
+    // Tab order in MainWindow.xaml. Used to switch tabs after a website is created.
+    private const int ProfileTabIndex = 4;
     private string _quickStartName = "";
     private string _quickStartRole = "";
     private string _quickStartBio = "";
@@ -128,6 +136,8 @@ public class MainViewModel : INotifyPropertyChanged
     private string _quickStartProjectSummary = "";
     private string _quickStartProfileImagePath = "";
     private string _quickStartCvPath = "";
+    private string _templateSearchText = "";
+    private readonly ICollectionView _templateBrowserView;
 
     public MainViewModel()
     {
@@ -158,11 +168,28 @@ public class MainViewModel : INotifyPropertyChanged
         QuickStartChooseProfileImageCommand = new RelayCommand(QuickStartChooseProfileImage);
         QuickStartChooseCvCommand = new RelayCommand(QuickStartChooseCv);
         QuickStartCreateWebsiteCommand = new RelayCommand(async () => await QuickStartCreateWebsiteAsync());
+        OpenLogFolderCommand = new RelayCommand(OpenLogFolder);
+
+        // Independent view over the templates so the Template Browser can be filtered without
+        // affecting the Quick Start and Create / Open Website dropdowns, which bind to the full list.
+        _templateBrowserView = new CollectionViewSource { Source = Templates }.View;
+        _templateBrowserView.Filter = MatchesTemplateSearch;
+        _templateBrowserView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(TemplateInfo.Category)));
 
         LoadTemplates();
     }
 
     public event PropertyChangedEventHandler? PropertyChanged;
+
+    /// <summary>
+    /// Releases resources that outlive a single edit, such as the local preview server. Call this
+    /// when the main window is closing so the preview port and background listener are freed.
+    /// </summary>
+    public void ShutDown()
+    {
+        _previewServerService.Stop();
+        IsPreviewServerRunning = false;
+    }
 
     public RelayCommand ChooseFolderCommand { get; }
     public RelayCommand ChooseNewWebsiteFolderCommand { get; }
@@ -191,10 +218,45 @@ public class MainViewModel : INotifyPropertyChanged
     public RelayCommand QuickStartChooseProfileImageCommand { get; }
     public RelayCommand QuickStartChooseCvCommand { get; }
     public RelayCommand QuickStartCreateWebsiteCommand { get; }
+    public RelayCommand OpenLogFolderCommand { get; }
     public ObservableCollection<ProjectItem> Projects { get; } = [];
     public ObservableCollection<PublishChecklistItem> PublishChecklistItems { get; } = [];
     public ObservableCollection<string> ProjectGalleryImages { get; } = [];
     public ObservableCollection<TemplateInfo> Templates { get; } = [];
+
+    /// <summary>Filtered, category-sorted view of templates for the Template Browser list.</summary>
+    public ICollectionView TemplateBrowserView => _templateBrowserView;
+
+    /// <summary>Free-text filter applied to the Template Browser (matches name and category).</summary>
+    public string TemplateSearchText
+    {
+        get => _templateSearchText;
+        set
+        {
+            if (SetField(ref _templateSearchText, value))
+            {
+                _templateBrowserView.Refresh();
+            }
+        }
+    }
+
+    private bool MatchesTemplateSearch(object item)
+    {
+        if (string.IsNullOrWhiteSpace(_templateSearchText))
+        {
+            return true;
+        }
+
+        if (item is not TemplateInfo template)
+        {
+            return false;
+        }
+
+        string query = _templateSearchText.Trim();
+        return template.Name.Contains(query, StringComparison.OrdinalIgnoreCase)
+            || template.Category.Contains(query, StringComparison.OrdinalIgnoreCase);
+    }
+
     public IReadOnlyList<string> ThemePresetNames => _themePresetService.PresetNames;
     public IReadOnlyList<string> FontOptions { get; } = FontChoices;
     public IReadOnlyList<string> CardStyleOptions { get; } = CardStyleChoices;
@@ -207,6 +269,7 @@ public class MainViewModel : INotifyPropertyChanged
             if (SetField(ref _selectedFolder, value))
             {
                 _previewServerService.Stop();
+                IsPreviewServerRunning = false;
                 OnPropertyChanged(nameof(SelectedFolderDisplay));
                 OnPropertyChanged(nameof(ReusableTemplateDisplay));
                 OnPropertyChanged(nameof(IsReusableTemplate));
@@ -224,7 +287,39 @@ public class MainViewModel : INotifyPropertyChanged
     public string StatusMessage
     {
         get => _statusMessage;
-        set => SetField(ref _statusMessage, value);
+        set
+        {
+            // A plain status assignment is informational. Errors, successes, and warnings are set
+            // through SetStatus/ReportError, which update the severity.
+            _statusSeverity = StatusSeverity.Info;
+            SetField(ref _statusMessage, value);
+            OnPropertyChanged(nameof(StatusSeverity));
+            OnPropertyChanged(nameof(StatusBrush));
+        }
+    }
+
+    public StatusSeverity StatusSeverity => _statusSeverity;
+
+    /// <summary>Foreground colour for the status message, based on its severity.</summary>
+    public string StatusBrush => _statusSeverity switch
+    {
+        StatusSeverity.Success => "#1F8A4C",
+        StatusSeverity.Warning => "#A15C00",
+        StatusSeverity.Error => "#C0392B",
+        _ => "#3157D5"
+    };
+
+    /// <summary>Sets the status message and its severity together so the status bar can colour it.</summary>
+    private void SetStatus(string message, StatusSeverity severity)
+    {
+        _statusSeverity = severity;
+        if (!SetField(ref _statusMessage, message, nameof(StatusMessage)))
+        {
+            OnPropertyChanged(nameof(StatusMessage));
+        }
+
+        OnPropertyChanged(nameof(StatusSeverity));
+        OnPropertyChanged(nameof(StatusBrush));
     }
 
     public bool IsWebsiteValid
@@ -236,6 +331,7 @@ public class MainViewModel : INotifyPropertyChanged
             {
                 OnPropertyChanged(nameof(CanEditProfile));
                 OnPropertyChanged(nameof(CanEditSocialLinks));
+                OnPropertyChanged(nameof(ProfileValidationMessage));
                 SaveProfileCommand.RaiseCanExecuteChanged();
                 SaveSocialLinksCommand.RaiseCanExecuteChanged();
                 UpdateAssetCommandStates();
@@ -263,6 +359,9 @@ public class MainViewModel : INotifyPropertyChanged
     public string SelectedFolderDisplay => string.IsNullOrWhiteSpace(SelectedFolder) ? "No website selected yet." : SelectedFolder;
     public string FolderValidityDisplay => IsWebsiteValid ? "Valid StudentSiteBuilder website" : "No valid website loaded";
     public string ReusableTemplateDisplay => IsReusableTemplate ? "Reusable template: Yes" : "Reusable template: No";
+    public string CurrentTemplateDisplay => SelectedTemplate is null
+        ? "Template: none selected"
+        : $"Template: {SelectedTemplate.Name}";
     public string SelectedTemplateDescription => SelectedTemplate is null
         ? "No template selected."
         : $"{SelectedTemplate.Description} Category: {SelectedTemplate.Category}. Version: {SelectedTemplate.Version}.";
@@ -275,6 +374,8 @@ public class MainViewModel : INotifyPropertyChanged
     public string SelectedTemplateValidationDisplay => SelectedTemplate is null
         ? "Choose a template to see whether it is ready."
         : $"{SelectedTemplate.ReadinessSummary}. {SelectedTemplate.ValidationMessage}";
+    public bool SelectedTemplateHasPreview =>
+        SelectedTemplate is not null && !string.IsNullOrWhiteSpace(SelectedTemplate.PreviewImagePath);
     public string SelectedTemplatePreviewDisplay => SelectedTemplate is null
         ? "No preview selected."
         : string.IsNullOrWhiteSpace(SelectedTemplate.PreviewImagePath)
@@ -288,10 +389,12 @@ public class MainViewModel : INotifyPropertyChanged
         {
             if (SetField(ref _selectedTemplate, value))
             {
+                OnPropertyChanged(nameof(CurrentTemplateDisplay));
                 OnPropertyChanged(nameof(SelectedTemplateDescription));
                 OnPropertyChanged(nameof(SelectedTemplateSupport));
                 OnPropertyChanged(nameof(SelectedTemplateFolderDisplay));
                 OnPropertyChanged(nameof(SelectedTemplateValidationDisplay));
+                OnPropertyChanged(nameof(SelectedTemplateHasPreview));
                 OnPropertyChanged(nameof(SelectedTemplatePreviewDisplay));
             }
         }
@@ -317,6 +420,64 @@ public class MainViewModel : INotifyPropertyChanged
     }
 
     public bool HasSelectedProject => SelectedProject is not null;
+
+    /// <summary>Index of the currently selected tab, so the app can switch tabs from the view model.</summary>
+    public int SelectedTabIndex
+    {
+        get => _selectedTabIndex;
+        set => SetField(ref _selectedTabIndex, value);
+    }
+
+    /// <summary>Non-blocking inline validation message for the Profile tab; empty when all is well.</summary>
+    public string ProfileValidationMessage
+    {
+        get
+        {
+            if (!CanEditProfile)
+            {
+                return "";
+            }
+
+            List<string> issues = [];
+            if (string.IsNullOrWhiteSpace(Name))
+            {
+                issues.Add("Name is empty.");
+            }
+
+            if (!string.IsNullOrWhiteSpace(Email) && !IsLikelyEmail(Email))
+            {
+                issues.Add("Email does not look like a valid address.");
+            }
+
+            return issues.Count == 0 ? "" : "Warning: " + string.Join(" ", issues);
+        }
+    }
+
+    public bool IsPreviewServerRunning
+    {
+        get => _isPreviewServerRunning;
+        set
+        {
+            if (SetField(ref _isPreviewServerRunning, value))
+            {
+                OnPropertyChanged(nameof(PreviewServerStatusDisplay));
+                OnPropertyChanged(nameof(PreviewServerStatusBrush));
+            }
+        }
+    }
+
+    public string PreviewServerUrl
+    {
+        get => _previewServerUrl;
+        set => SetField(ref _previewServerUrl, value);
+    }
+
+    public string PreviewServerStatusDisplay => IsPreviewServerRunning
+        ? $"Preview: Running on {PreviewServerUrl}"
+        : "Preview: Stopped";
+
+    /// <summary>Green when the preview server is running, muted grey when stopped.</summary>
+    public string PreviewServerStatusBrush => IsPreviewServerRunning ? "#4ADE80" : "#8894AB";
 
     private string? _selectedGalleryImage;
 
@@ -351,7 +512,13 @@ public class MainViewModel : INotifyPropertyChanged
     public string Name
     {
         get => _name;
-        set => SetField(ref _name, value);
+        set
+        {
+            if (SetField(ref _name, value))
+            {
+                OnPropertyChanged(nameof(ProfileValidationMessage));
+            }
+        }
     }
 
     public string Role
@@ -375,7 +542,13 @@ public class MainViewModel : INotifyPropertyChanged
     public string Email
     {
         get => _email;
-        set => SetField(ref _email, value);
+        set
+        {
+            if (SetField(ref _email, value))
+            {
+                OnPropertyChanged(nameof(ProfileValidationMessage));
+            }
+        }
     }
 
     public string Location
@@ -730,7 +903,7 @@ public class MainViewModel : INotifyPropertyChanged
 
                 if (result != System.Windows.MessageBoxResult.Yes)
                 {
-                    StatusMessage = "Create New Website was cancelled.";
+                    SetStatus("Create New Website was cancelled.", StatusSeverity.Warning);
                     return;
                 }
 
@@ -747,12 +920,19 @@ public class MainViewModel : INotifyPropertyChanged
             SelectedFolder = createResult.DestinationFolder;
             await LoadSelectedFolderAsync();
 
-            StatusMessage = IsWebsiteValid
-                ? $"New {SelectedTemplate.Name} website created and loaded: {SelectedFolder}"
-                : "Website files were copied, but the new folder did not pass validation.";
+            if (IsWebsiteValid)
+            {
+                SelectedTabIndex = ProfileTabIndex;
+                SetStatus($"New {SelectedTemplate.Name} website created and loaded: {SelectedFolder}", StatusSeverity.Success);
+            }
+            else
+            {
+                SetStatus("Website files were copied, but the new folder did not pass validation.", StatusSeverity.Warning);
+            }
         }
         catch (Exception ex)
         {
+            Logger.Error("Could not create the website.", ex);
             StatusMessage = $"Could not create the website: {ex.Message}";
         }
     }
@@ -814,7 +994,7 @@ public class MainViewModel : INotifyPropertyChanged
 
             if (result != System.Windows.MessageBoxResult.Yes)
             {
-                StatusMessage = "Quick Start website creation was cancelled.";
+                SetStatus("Quick Start website creation was cancelled.", StatusSeverity.Warning);
                 return;
             }
 
@@ -909,11 +1089,16 @@ public class MainViewModel : INotifyPropertyChanged
 
             SelectedFolder = generatedFolder;
             await LoadSelectedFolderAsync();
-            StatusMessage = $"Quick Start website created from {SelectedTemplate.Name}: {generatedFolder}. Profile saved to {profilePath}. Theme preset {preset.ThemeName} saved to {settingsPath}.{projectMessage}{profileAssetMessage}{cvAssetMessage}";
+            if (IsWebsiteValid)
+            {
+                SelectedTabIndex = ProfileTabIndex;
+            }
+
+            SetStatus($"Quick Start website created from {SelectedTemplate.Name}: {generatedFolder}. Profile saved to {profilePath}. Theme preset {preset.ThemeName} saved to {settingsPath}.{projectMessage}{profileAssetMessage}{cvAssetMessage} Next: review the Profile and Projects tabs, then use Preview Website.", StatusSeverity.Success);
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Quick Start could not finish setting up the generated website at {generatedFolder}. Details: {ex.Message}";
+            ReportError($"Quick Start could not finish setting up the generated website at {generatedFolder}.", ex);
         }
     }
 
@@ -962,7 +1147,7 @@ public class MainViewModel : INotifyPropertyChanged
             IsWebsiteValid = false;
             RefreshPublishChecklist();
             UpdatePublishCommandStates();
-            StatusMessage = $"The website data could not be read. A required JSON file may be missing or incorrectly formatted. Details: {ex.Message}";
+            ReportError("The website data could not be read. A required JSON file may be missing or incorrectly formatted.", ex);
         }
     }
 
@@ -985,7 +1170,7 @@ public class MainViewModel : INotifyPropertyChanged
         catch (Exception ex)
         {
             ClearSettingsFields();
-            StatusMessage = $"Settings could not be read. The settings.json file may be missing or incorrectly formatted. Details: {ex.Message}";
+            ReportError("Settings could not be read. The settings.json file may be missing or incorrectly formatted.", ex);
             return false;
         }
     }
@@ -1020,7 +1205,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Settings could not be saved. Check that the website folder still exists and try again. Details: {ex.Message}";
+            ReportError("Settings could not be saved. Check that the website folder still exists and try again.", ex);
         }
     }
 
@@ -1047,7 +1232,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Profile could not be saved. Check that the website folder still exists and try again. Details: {ex.Message}";
+            ReportError("Profile could not be saved. Check that the website folder still exists and try again.", ex);
         }
     }
 
@@ -1075,7 +1260,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Social links could not be saved. Check the website folder and profile data, then try again. Details: {ex.Message}";
+            ReportError("Social links could not be saved. Check the website folder and profile data, then try again.", ex);
         }
     }
 
@@ -1100,11 +1285,32 @@ public class MainViewModel : INotifyPropertyChanged
             }
 
             string relativePath = _assetManagerService.GetProfileImageRelativePath(sourceFile);
-            bool overwrite = ConfirmOverwriteIfNeeded(relativePath);
-            if (!overwrite && _assetManagerService.DestinationExists(SelectedFolder, relativePath))
+            bool overwrite;
+            if (!string.IsNullOrWhiteSpace(_profile.Image))
             {
-                StatusMessage = "Profile image upload was cancelled.";
-                return;
+                // A profile image is already set; confirm the replacement explicitly.
+                System.Windows.MessageBoxResult replace = System.Windows.MessageBox.Show(
+                    $"Replace current profile image with {Path.GetFileName(sourceFile)}?",
+                    "Replace Profile Image",
+                    System.Windows.MessageBoxButton.YesNo,
+                    System.Windows.MessageBoxImage.Question);
+
+                if (replace != System.Windows.MessageBoxResult.Yes)
+                {
+                    SetStatus("Profile image upload was cancelled.", StatusSeverity.Warning);
+                    return;
+                }
+
+                overwrite = true;
+            }
+            else
+            {
+                overwrite = ConfirmOverwriteIfNeeded(relativePath);
+                if (!overwrite && _assetManagerService.DestinationExists(SelectedFolder, relativePath))
+                {
+                    SetStatus("Profile image upload was cancelled.", StatusSeverity.Warning);
+                    return;
+                }
             }
 
             AssetCopyResult result = _assetManagerService.CopyImage(SelectedFolder, sourceFile, relativePath, overwrite);
@@ -1123,7 +1329,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"The profile image could not be uploaded. Make sure the file and website folder still exist. Details: {ex.Message}";
+            ReportError("The profile image could not be uploaded. Make sure the file and website folder still exist.", ex);
         }
     }
 
@@ -1151,7 +1357,7 @@ public class MainViewModel : INotifyPropertyChanged
             bool overwrite = ConfirmOverwriteIfNeeded(relativePath);
             if (!overwrite && _assetManagerService.DestinationExists(SelectedFolder, relativePath))
             {
-                StatusMessage = "CV/document upload was cancelled.";
+                SetStatus("CV/document upload was cancelled.", StatusSeverity.Warning);
                 return;
             }
 
@@ -1171,7 +1377,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"The CV or document could not be uploaded. Make sure the file and website folder still exist. Details: {ex.Message}";
+            ReportError("The CV or document could not be uploaded. Make sure the file and website folder still exist.", ex);
         }
     }
 
@@ -1206,7 +1412,7 @@ public class MainViewModel : INotifyPropertyChanged
             bool overwrite = ConfirmOverwriteIfNeeded(relativePath);
             if (!overwrite && _assetManagerService.DestinationExists(SelectedFolder, relativePath))
             {
-                StatusMessage = "Project image upload was cancelled.";
+                SetStatus("Project image upload was cancelled.", StatusSeverity.Warning);
                 return;
             }
 
@@ -1229,7 +1435,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"The project image could not be uploaded. Make sure the file and website folder still exist. Details: {ex.Message}";
+            ReportError("The project image could not be uploaded. Make sure the file and website folder still exist.", ex);
         }
     }
 
@@ -1302,7 +1508,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Gallery images could not be added. Make sure the files and website folder still exist. Details: {ex.Message}";
+            ReportError("Gallery images could not be added. Make sure the files and website folder still exist.", ex);
         }
     }
 
@@ -1326,7 +1532,7 @@ public class MainViewModel : INotifyPropertyChanged
 
         if (result != System.Windows.MessageBoxResult.Yes)
         {
-            StatusMessage = "Remove gallery image was cancelled.";
+            SetStatus("Remove gallery image was cancelled.", StatusSeverity.Warning);
             return;
         }
 
@@ -1349,7 +1555,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Gallery image could not be removed. Check that the website folder still exists and try again. Details: {ex.Message}";
+            ReportError("Gallery image could not be removed. Check that the website folder still exists and try again.", ex);
         }
     }
 
@@ -1387,7 +1593,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Gallery image order could not be saved. Check that the website folder still exists and try again. Details: {ex.Message}";
+            ReportError("Gallery image order could not be saved. Check that the website folder still exists and try again.", ex);
         }
     }
 
@@ -1424,6 +1630,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
+            Logger.Error("Could not open website folder.", ex);
             StatusMessage = $"Could not open website folder: {ex.Message}";
         }
     }
@@ -1438,7 +1645,7 @@ public class MainViewModel : INotifyPropertyChanged
                 return;
             }
 
-            string indexPath = Path.Combine(SelectedFolder, "index.html");
+            string indexPath = Path.Combine(SelectedFolder, AppConstants.IndexHtml);
             if (!File.Exists(indexPath))
             {
                 StatusMessage = "index.html was not found. Choose a valid website folder first.";
@@ -1448,9 +1655,13 @@ public class MainViewModel : INotifyPropertyChanged
             PreviewServerResult result = await _previewServerService.StartAsync(SelectedFolder);
             if (!result.Success)
             {
+                IsPreviewServerRunning = false;
                 StatusMessage = $"{result.Message} Selected folder: {SelectedFolder}";
                 return;
             }
+
+            PreviewServerUrl = $"http://localhost:{result.Port}/";
+            IsPreviewServerRunning = true;
 
             Process.Start(new ProcessStartInfo
             {
@@ -1462,8 +1673,38 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"The preview could not be opened. You can preview manually with: python -m http.server 8000. Details: {ex.Message}";
+            IsPreviewServerRunning = false;
+            ReportError("The preview could not be opened. You can preview manually with: python -m http.server 8000.", ex);
         }
+    }
+
+    /// <summary>Absolute path to the log file, shown on the About tab.</summary>
+    public string LogFilePathDisplay => $"Log file: {Logger.LogFilePath}";
+
+    private void OpenLogFolder()
+    {
+        try
+        {
+            Directory.CreateDirectory(Logger.LogFolder);
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = Logger.LogFolder,
+                UseShellExecute = true
+            });
+            StatusMessage = $"Opened the log folder: {Logger.LogFolder}";
+        }
+        catch (Exception ex)
+        {
+            Logger.Error("Could not open the log folder.", ex);
+            StatusMessage = $"Could not open the log folder. It is located at {Logger.LogFolder}. Details: {ex.Message}";
+        }
+    }
+
+    /// <summary>Logs an exception and shows the user a friendly status message. Never rethrows.</summary>
+    private void ReportError(string userMessage, Exception exception)
+    {
+        Logger.Error(userMessage, exception);
+        SetStatus($"{userMessage} Details: {exception.Message}", StatusSeverity.Error);
     }
 
     private void ShowAbout()
@@ -1498,6 +1739,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
+            Logger.Error("Could not open README.md.", ex);
             StatusMessage = $"Could not open README.md: {ex.Message}";
         }
     }
@@ -1522,7 +1764,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"README.md could not be created or updated. Check that the website folder still exists and try again. Details: {ex.Message}";
+            ReportError("README.md could not be created or updated. Check that the website folder still exists and try again.", ex);
         }
     }
 
@@ -1540,6 +1782,7 @@ public class MainViewModel : INotifyPropertyChanged
         CopySocialLinksToFields(profile);
         OnPropertyChanged(nameof(CanEditProfile));
         OnPropertyChanged(nameof(CanEditSocialLinks));
+        OnPropertyChanged(nameof(ProfileValidationMessage));
         SaveProfileCommand.RaiseCanExecuteChanged();
         SaveSocialLinksCommand.RaiseCanExecuteChanged();
         UpdateAssetCommandStates();
@@ -1573,6 +1816,7 @@ public class MainViewModel : INotifyPropertyChanged
         ClearSocialFields();
         OnPropertyChanged(nameof(CanEditProfile));
         OnPropertyChanged(nameof(CanEditSocialLinks));
+        OnPropertyChanged(nameof(ProfileValidationMessage));
         SaveProfileCommand.RaiseCanExecuteChanged();
         SaveSocialLinksCommand.RaiseCanExecuteChanged();
         UpdateAssetCommandStates();
@@ -1817,7 +2061,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"The {preset.ThemeName} preset could not be saved. Check that the selected website folder still exists and try again. Details: {ex.Message}";
+            ReportError($"The {preset.ThemeName} preset could not be saved. Check that the selected website folder still exists and try again.", ex);
         }
     }
 
@@ -2000,7 +2244,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Projects could not be saved. Check that the website folder still exists and try again. Details: {ex.Message}";
+            ReportError("Projects could not be saved. Check that the website folder still exists and try again.", ex);
         }
     }
 
@@ -2024,7 +2268,7 @@ public class MainViewModel : INotifyPropertyChanged
 
         if (result != System.Windows.MessageBoxResult.Yes)
         {
-            StatusMessage = "Remove project was cancelled.";
+            SetStatus("Remove project was cancelled.", StatusSeverity.Warning);
             return;
         }
 
@@ -2336,13 +2580,45 @@ public class MainViewModel : INotifyPropertyChanged
     private static string GetProjectGalleryImageRelativePath(string projectId, int index, string sourceFile)
     {
         string extension = Path.GetExtension(sourceFile).ToLowerInvariant();
-        return Path.Combine("assets", "images", "projects", $"{projectId}-gallery-{index:00}{extension}").Replace('\\', '/');
+        return Path.Combine(AppConstants.ProjectImagesFolder, $"{projectId}-gallery-{index:00}{extension}").Replace('\\', '/');
     }
 
     private static int GetNextGalleryImageIndex(IEnumerable<string> existingImages)
     {
-        int count = existingImages.Count();
-        return count + 1;
+        // Numbering must be based on the highest index already used, not the count. Basing it on
+        // the count reuses indices after a middle gallery image is removed. Parse the trailing
+        // "-gallery-NN" number from existing paths and continue past the largest one.
+        int highestIndex = 0;
+        foreach (string image in existingImages)
+        {
+            string fileName = Path.GetFileNameWithoutExtension(image);
+            int markerIndex = fileName.LastIndexOf("-gallery-", StringComparison.OrdinalIgnoreCase);
+            if (markerIndex < 0)
+            {
+                continue;
+            }
+
+            string suffix = fileName[(markerIndex + "-gallery-".Length)..];
+            if (int.TryParse(suffix, out int parsedIndex) && parsedIndex > highestIndex)
+            {
+                highestIndex = parsedIndex;
+            }
+        }
+
+        return highestIndex + 1;
+    }
+
+    private static bool IsLikelyEmail(string value)
+    {
+        string email = value.Trim();
+        int atIndex = email.IndexOf('@');
+        if (atIndex <= 0 || atIndex != email.LastIndexOf('@') || atIndex == email.Length - 1)
+        {
+            return false;
+        }
+
+        string domain = email[(atIndex + 1)..];
+        return domain.Contains('.') && !domain.StartsWith('.') && !domain.EndsWith('.') && !email.Contains(' ');
     }
 
     private static bool IsValidHexColor(string value)

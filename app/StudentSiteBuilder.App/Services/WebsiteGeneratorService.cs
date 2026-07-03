@@ -74,7 +74,7 @@ public class WebsiteGeneratorService
 
         while (current is not null)
         {
-            string candidate = Path.Combine(current.FullName, "templates", "DefaultPortfolio");
+            string candidate = Path.Combine(current.FullName, AppConstants.TemplatesFolderName, AppConstants.DefaultTemplateFolderName);
             if (Directory.Exists(candidate))
             {
                 return candidate;
@@ -83,7 +83,7 @@ public class WebsiteGeneratorService
             current = current.Parent;
         }
 
-        return Path.Combine(AppContext.BaseDirectory, "templates", "DefaultPortfolio");
+        return Path.Combine(AppContext.BaseDirectory, AppConstants.TemplatesFolderName, AppConstants.DefaultTemplateFolderName);
     }
 
     public string GetTemplatesRoot()
@@ -92,7 +92,7 @@ public class WebsiteGeneratorService
 
         while (current is not null)
         {
-            string candidate = Path.Combine(current.FullName, "templates");
+            string candidate = Path.Combine(current.FullName, AppConstants.TemplatesFolderName);
             if (Directory.Exists(candidate))
             {
                 return candidate;
@@ -101,7 +101,7 @@ public class WebsiteGeneratorService
             current = current.Parent;
         }
 
-        return Path.Combine(AppContext.BaseDirectory, "templates");
+        return Path.Combine(AppContext.BaseDirectory, AppConstants.TemplatesFolderName);
     }
 
     private static void CopyDirectory(string sourceFolder, string destinationFolder, bool overwriteExistingFiles)

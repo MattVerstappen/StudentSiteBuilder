@@ -8,28 +8,28 @@ public class TemplateService
 {
     private static readonly string[] RequiredFiles =
     [
-        "index.html",
-        "about.html",
-        "projects.html",
-        "project.html",
-        "contact.html",
-        "README.md",
-        Path.Combine("assets", "css", "style.css"),
-        Path.Combine("assets", "js", "main.js"),
-        Path.Combine("assets", "js", "projects.js"),
-        Path.Combine("assets", "js", "individual-project.js"),
-        Path.Combine("assets", "data", "profile.json"),
-        Path.Combine("assets", "data", "projects.json"),
-        Path.Combine("assets", "data", "site.json"),
-        Path.Combine("assets", "data", "settings.json")
+        AppConstants.IndexHtml,
+        AppConstants.AboutHtml,
+        AppConstants.ProjectsHtml,
+        AppConstants.ProjectHtml,
+        AppConstants.ContactHtml,
+        AppConstants.ReadmeFileName,
+        AppConstants.StyleCss,
+        AppConstants.MainJs,
+        AppConstants.ProjectsJs,
+        AppConstants.IndividualProjectJs,
+        AppConstants.ProfileJson,
+        AppConstants.ProjectsJson,
+        AppConstants.SiteJson,
+        AppConstants.SettingsJson
     ];
 
     private static readonly string[] RequiredDirectories =
     [
-        Path.Combine("assets", "images", "profile"),
-        Path.Combine("assets", "images", "projects"),
-        Path.Combine("assets", "images", "general"),
-        Path.Combine("assets", "docs")
+        AppConstants.ProfileImagesFolder,
+        AppConstants.ProjectImagesFolder,
+        AppConstants.GeneralImagesFolder,
+        AppConstants.DocsFolder
     ];
 
     private static readonly string[] RequiredMetadataFields =
@@ -59,7 +59,8 @@ public class TemplateService
 
         return Directory.EnumerateDirectories(templatesRoot)
             .Select(LoadTemplateInfo)
-            .OrderBy(template => template.Name)
+            .OrderBy(template => template.Category, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(template => template.Name, StringComparer.OrdinalIgnoreCase)
             .ToList();
     }
 
@@ -69,7 +70,7 @@ public class TemplateService
 
         while (current is not null)
         {
-            string candidate = Path.Combine(current.FullName, "templates");
+            string candidate = Path.Combine(current.FullName, AppConstants.TemplatesFolderName);
             if (Directory.Exists(candidate))
             {
                 return candidate;
@@ -78,7 +79,7 @@ public class TemplateService
             current = current.Parent;
         }
 
-        return Path.Combine(AppContext.BaseDirectory, "templates");
+        return Path.Combine(AppContext.BaseDirectory, AppConstants.TemplatesFolderName);
     }
 
     public bool IsTemplateFolder(string folderPath)
@@ -102,7 +103,7 @@ public class TemplateService
 
     private TemplateInfo LoadTemplateInfo(string templateFolder)
     {
-        string metadataPath = Path.Combine(templateFolder, "template.json");
+        string metadataPath = Path.Combine(templateFolder, AppConstants.TemplateMetadataFileName);
         TemplateInfo? template = null;
         List<string> warnings = GetTemplateValidationIssues(templateFolder);
 
@@ -151,12 +152,6 @@ public class TemplateService
             ? "Ready to use."
             : string.Join(" ", warnings);
         return template;
-    }
-
-    private static bool IsValidTemplateFolder(string templateFolder)
-    {
-        return RequiredFiles.All(relativePath => File.Exists(Path.Combine(templateFolder, relativePath)))
-            && RequiredDirectories.All(relativePath => Directory.Exists(Path.Combine(templateFolder, relativePath)));
     }
 
     private static List<string> GetTemplateValidationIssues(string templateFolder)

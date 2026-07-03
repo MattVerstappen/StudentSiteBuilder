@@ -18,20 +18,23 @@ public class AssetManagerService
         ".txt"
     };
 
+    /// <summary>Website-relative destination path for the profile image, based on its extension.</summary>
     public string GetProfileImageRelativePath(string sourceFile)
     {
-        return Path.Combine("assets", "images", "profile", $"profile{GetExtension(sourceFile)}").Replace('\\', '/');
+        return Path.Combine(AppConstants.ProfileImagesFolder, $"profile{GetExtension(sourceFile)}").Replace('\\', '/');
     }
 
+    /// <summary>Website-relative destination path for the CV or document, based on its extension.</summary>
     public string GetCvRelativePath(string sourceFile)
     {
-        return Path.Combine("assets", "docs", $"cv{GetExtension(sourceFile)}").Replace('\\', '/');
+        return Path.Combine(AppConstants.DocsFolder, $"cv{GetExtension(sourceFile)}").Replace('\\', '/');
     }
 
+    /// <summary>Website-relative destination path for a project's main image.</summary>
     public string GetProjectImageRelativePath(string projectId, string sourceFile)
     {
         string safeProjectId = MakeSafeFileName(projectId);
-        return Path.Combine("assets", "images", "projects", $"{safeProjectId}{GetExtension(sourceFile)}").Replace('\\', '/');
+        return Path.Combine(AppConstants.ProjectImagesFolder, $"{safeProjectId}{GetExtension(sourceFile)}").Replace('\\', '/');
     }
 
     public bool DestinationExists(string websiteFolder, string relativePath)
