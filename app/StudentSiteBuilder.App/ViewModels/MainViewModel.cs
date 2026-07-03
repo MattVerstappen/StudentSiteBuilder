@@ -3,6 +3,7 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.IO;
 using System.Runtime.CompilerServices;
+using System.Windows.Data;
 using System.Windows.Forms;
 using StudentSiteBuilder.App.Models;
 using StudentSiteBuilder.App.Services;
@@ -131,6 +132,8 @@ public class MainViewModel : INotifyPropertyChanged
     private string _quickStartProjectSummary = "";
     private string _quickStartProfileImagePath = "";
     private string _quickStartCvPath = "";
+    private string _templateSearchText = "";
+    private readonly ICollectionView _templateBrowserView;
 
     public MainViewModel()
     {
@@ -162,6 +165,12 @@ public class MainViewModel : INotifyPropertyChanged
         QuickStartChooseCvCommand = new RelayCommand(QuickStartChooseCv);
         QuickStartCreateWebsiteCommand = new RelayCommand(async () => await QuickStartCreateWebsiteAsync());
         OpenLogFolderCommand = new RelayCommand(OpenLogFolder);
+
+        // Independent view over the templates so the Template Browser can be filtered without
+        // affecting the Quick Start and Create / Open Website dropdowns, which bind to the full list.
+        _templateBrowserView = new CollectionViewSource { Source = Templates }.View;
+        _templateBrowserView.Filter = MatchesTemplateSearch;
+        _templateBrowserView.GroupDescriptions.Add(new PropertyGroupDescription(nameof(TemplateInfo.Category)));
 
         LoadTemplates();
     }
@@ -210,6 +219,40 @@ public class MainViewModel : INotifyPropertyChanged
     public ObservableCollection<PublishChecklistItem> PublishChecklistItems { get; } = [];
     public ObservableCollection<string> ProjectGalleryImages { get; } = [];
     public ObservableCollection<TemplateInfo> Templates { get; } = [];
+
+    /// <summary>Filtered, category-sorted view of templates for the Template Browser list.</summary>
+    public ICollectionView TemplateBrowserView => _templateBrowserView;
+
+    /// <summary>Free-text filter applied to the Template Browser (matches name and category).</summary>
+    public string TemplateSearchText
+    {
+        get => _templateSearchText;
+        set
+        {
+            if (SetField(ref _templateSearchText, value))
+            {
+                _templateBrowserView.Refresh();
+            }
+        }
+    }
+
+    private bool MatchesTemplateSearch(object item)
+    {
+        if (string.IsNullOrWhiteSpace(_templateSearchText))
+        {
+            return true;
+        }
+
+        if (item is not TemplateInfo template)
+        {
+            return false;
+        }
+
+        string query = _templateSearchText.Trim();
+        return template.Name.Contains(query, StringComparison.OrdinalIgnoreCase)
+            || template.Category.Contains(query, StringComparison.OrdinalIgnoreCase);
+    }
+
     public IReadOnlyList<string> ThemePresetNames => _themePresetService.PresetNames;
     public IReadOnlyList<string> FontOptions { get; } = FontChoices;
     public IReadOnlyList<string> CardStyleOptions { get; } = CardStyleChoices;
@@ -326,6 +369,8 @@ public class MainViewModel : INotifyPropertyChanged
     public string SelectedTemplateValidationDisplay => SelectedTemplate is null
         ? "Choose a template to see whether it is ready."
         : $"{SelectedTemplate.ReadinessSummary}. {SelectedTemplate.ValidationMessage}";
+    public bool SelectedTemplateHasPreview =>
+        SelectedTemplate is not null && !string.IsNullOrWhiteSpace(SelectedTemplate.PreviewImagePath);
     public string SelectedTemplatePreviewDisplay => SelectedTemplate is null
         ? "No preview selected."
         : string.IsNullOrWhiteSpace(SelectedTemplate.PreviewImagePath)
@@ -344,6 +389,7 @@ public class MainViewModel : INotifyPropertyChanged
                 OnPropertyChanged(nameof(SelectedTemplateSupport));
                 OnPropertyChanged(nameof(SelectedTemplateFolderDisplay));
                 OnPropertyChanged(nameof(SelectedTemplateValidationDisplay));
+                OnPropertyChanged(nameof(SelectedTemplateHasPreview));
                 OnPropertyChanged(nameof(SelectedTemplatePreviewDisplay));
             }
         }

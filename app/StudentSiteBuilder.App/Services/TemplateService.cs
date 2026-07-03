@@ -59,7 +59,8 @@ public class TemplateService
 
         return Directory.EnumerateDirectories(templatesRoot)
             .Select(LoadTemplateInfo)
-            .OrderBy(template => template.Name)
+            .OrderBy(template => template.Category, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(template => template.Name, StringComparer.OrdinalIgnoreCase)
             .ToList();
     }
 

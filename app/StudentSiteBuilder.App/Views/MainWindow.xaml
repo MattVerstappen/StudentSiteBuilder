@@ -9,6 +9,7 @@
         MinHeight="660" MinWidth="920">
     <Window.Resources>
         <views:StringToBrushConverter x:Key="StringToBrushConverter" />
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
         <Style x:Key="PanelStyle" TargetType="Border">
             <Setter Property="Background" Value="White" />
             <Setter Property="BorderBrush" Value="#DCE2EA" />
@@ -174,11 +175,24 @@
                                             CornerRadius="8" Padding="14" Margin="0,0,12,0">
                                         <StackPanel>
                                             <TextBlock Text="Available Templates" FontWeight="Bold" FontSize="16" Margin="0,0,0,8" />
-                                            <TextBlock Text="Select a template here, then use Quick Start or Create / Open Website to create a site from it."
-                                                       Foreground="#5F6B7A" TextWrapping="Wrap" Margin="0,0,0,12" />
-                                            <ListBox ItemsSource="{Binding Templates}"
+                                            <TextBlock Text="Select a template here, then use Quick Start or Create / Open Website to create a site from it. Templates are grouped by category."
+                                                       Foreground="#5F6B7A" TextWrapping="Wrap" Margin="0,0,0,10" />
+                                            <TextBox Text="{Binding TemplateSearchText, UpdateSourceTrigger=PropertyChanged}"
+                                                     MinHeight="32" VerticalContentAlignment="Center" Margin="0,0,0,10"
+                                                     ToolTip="Filter templates by name or category" />
+                                            <ListBox ItemsSource="{Binding TemplateBrowserView}"
                                                      SelectedItem="{Binding SelectedTemplate, UpdateSourceTrigger=PropertyChanged}"
-                                                     MinHeight="390">
+                                                     MinHeight="360">
+                                                <ListBox.GroupStyle>
+                                                    <GroupStyle>
+                                                        <GroupStyle.HeaderTemplate>
+                                                            <DataTemplate>
+                                                                <TextBlock Text="{Binding Name}" FontWeight="Bold"
+                                                                           Foreground="#172033" Margin="2,8,0,4" />
+                                                            </DataTemplate>
+                                                        </GroupStyle.HeaderTemplate>
+                                                    </GroupStyle>
+                                                </ListBox.GroupStyle>
                                                 <ListBox.ItemTemplate>
                                                     <DataTemplate>
                                                         <Border BorderBrush="#DCE2EA" BorderThickness="1" CornerRadius="8"
@@ -187,8 +201,19 @@
                                                                 <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="15" />
                                                                 <TextBlock Text="{Binding Category}" Foreground="#3157D5" FontWeight="SemiBold" Margin="0,3,0,0" />
                                                                 <TextBlock Text="{Binding Description}" Foreground="#5F6B7A" TextWrapping="Wrap" Margin="0,5,0,0" />
-                                                                <TextBlock Text="{Binding SupportSummary}" Foreground="#172033" Margin="0,7,0,0" />
-                                                                <TextBlock Text="{Binding ReadinessSummary}" Foreground="#3157D5" FontWeight="SemiBold" Margin="0,4,0,0" />
+                                                                <WrapPanel Margin="0,8,0,0">
+                                                                    <Border Background="#EFF4FF" BorderBrush="#C8D7FF" BorderThickness="1"
+                                                                            CornerRadius="4" Padding="7,2" Margin="0,0,6,4"
+                                                                            Visibility="{Binding SupportsCustomTheme, Converter={StaticResource BoolToVis}}">
+                                                                        <TextBlock Text="Custom themes" Foreground="#3157D5" FontSize="11" FontWeight="SemiBold" />
+                                                                    </Border>
+                                                                    <Border Background="#EAF7EF" BorderBrush="#B6E3C7" BorderThickness="1"
+                                                                            CornerRadius="4" Padding="7,2" Margin="0,0,6,4"
+                                                                            Visibility="{Binding SupportsProjectGallery, Converter={StaticResource BoolToVis}}">
+                                                                        <TextBlock Text="Project galleries" Foreground="#1F8A4C" FontSize="11" FontWeight="SemiBold" />
+                                                                    </Border>
+                                                                </WrapPanel>
+                                                                <TextBlock Text="{Binding ReadinessSummary}" Foreground="#3157D5" FontWeight="SemiBold" Margin="0,2,0,0" />
                                                             </StackPanel>
                                                         </Border>
                                                     </DataTemplate>
@@ -215,7 +240,28 @@
                                                 <StackPanel>
                                                     <TextBlock Text="Preview" FontWeight="Bold" FontSize="16" />
                                                     <Image Source="{Binding SelectedTemplate.PreviewImagePath}"
-                                                           MaxHeight="220" Stretch="Uniform" Margin="0,10,0,10" />
+                                                           MaxHeight="220" Stretch="Uniform" Margin="0,10,0,10"
+                                                           Visibility="{Binding SelectedTemplateHasPreview, Converter={StaticResource BoolToVis}}" />
+                                                    <Border MinHeight="140" Margin="0,10,0,10" CornerRadius="8"
+                                                            Background="#E9EDF5" BorderBrush="#C8D2E0" BorderThickness="1">
+                                                        <Border.Style>
+                                                            <Style TargetType="Border">
+                                                                <Setter Property="Visibility" Value="Visible" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding SelectedTemplateHasPreview}" Value="True">
+                                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Border.Style>
+                                                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                            <TextBlock Text="No preview image" Foreground="#5F6B7A"
+                                                                       FontWeight="SemiBold" HorizontalAlignment="Center" />
+                                                            <TextBlock Text="{Binding SelectedTemplate.Name}" Foreground="#172033"
+                                                                       FontSize="16" FontWeight="Bold" HorizontalAlignment="Center"
+                                                                       Margin="0,4,0,0" />
+                                                        </StackPanel>
+                                                    </Border>
                                                     <TextBlock Text="{Binding SelectedTemplatePreviewDisplay}"
                                                                Foreground="#5F6B7A" TextWrapping="Wrap" />
                                                 </StackPanel>
