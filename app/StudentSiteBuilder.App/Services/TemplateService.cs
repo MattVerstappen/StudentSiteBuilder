@@ -154,12 +154,6 @@ public class TemplateService
         return template;
     }
 
-    private static bool IsValidTemplateFolder(string templateFolder)
-    {
-        return RequiredFiles.All(relativePath => File.Exists(Path.Combine(templateFolder, relativePath)))
-            && RequiredDirectories.All(relativePath => Directory.Exists(Path.Combine(templateFolder, relativePath)));
-    }
-
     private static List<string> GetTemplateValidationIssues(string templateFolder)
     {
         List<string> issues = [];

@@ -1285,11 +1285,32 @@ public class MainViewModel : INotifyPropertyChanged
             }
 
             string relativePath = _assetManagerService.GetProfileImageRelativePath(sourceFile);
-            bool overwrite = ConfirmOverwriteIfNeeded(relativePath);
-            if (!overwrite && _assetManagerService.DestinationExists(SelectedFolder, relativePath))
+            bool overwrite;
+            if (!string.IsNullOrWhiteSpace(_profile.Image))
             {
-                SetStatus("Profile image upload was cancelled.", StatusSeverity.Warning);
-                return;
+                // A profile image is already set; confirm the replacement explicitly.
+                System.Windows.MessageBoxResult replace = System.Windows.MessageBox.Show(
+                    $"Replace current profile image with {Path.GetFileName(sourceFile)}?",
+                    "Replace Profile Image",
+                    System.Windows.MessageBoxButton.YesNo,
+                    System.Windows.MessageBoxImage.Question);
+
+                if (replace != System.Windows.MessageBoxResult.Yes)
+                {
+                    SetStatus("Profile image upload was cancelled.", StatusSeverity.Warning);
+                    return;
+                }
+
+                overwrite = true;
+            }
+            else
+            {
+                overwrite = ConfirmOverwriteIfNeeded(relativePath);
+                if (!overwrite && _assetManagerService.DestinationExists(SelectedFolder, relativePath))
+                {
+                    SetStatus("Profile image upload was cancelled.", StatusSeverity.Warning);
+                    return;
+                }
             }
 
             AssetCopyResult result = _assetManagerService.CopyImage(SelectedFolder, sourceFile, relativePath, overwrite);
